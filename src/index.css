@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --color-parchment: #f7ebdc;
-  --color-parchment-deep: #efe0ca;
+  --font-serif: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Serif Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-parchment: #f7f0e9;
+  --color-parchment-deep: #ece2da;
   --color-royal-maroon: #4d0821;
   --color-velvet-maroon: #5e0b28;
   --color-crimson-accent: #6d1230;
@@ -15,7 +15,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f7ebdc;
+    background-color: #f7f0e9;
     color: #4a1424;
     font-family: var(--font-sans);
   }
@@ -23,14 +23,18 @@
   body {
     margin: 0;
     overflow-x: clip;
-    background-color: #f7ebdc;
+    background-color: #f7f0e9;
   }
 }
 
 /* Subtle royal Mughal floral damask wallpaper pattern for parchment sections */
 .bg-parchment-damask {
-  background-color: #f7ebdc;
-  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9963E' stroke-width='0.6' stroke-opacity='0.16'%3E%3Cpath d='M60 15 C68 28 75 34 60 48 C45 34 52 28 60 15Z'/%3E%3Cpath d='M60 72 C68 85 75 91 60 105 C45 91 52 85 60 72Z'/%3E%3Cpath d='M15 60 C28 52 34 45 48 60 C34 75 28 68 15 60Z'/%3E%3Cpath d='M72 60 C85 52 91 45 105 60 C91 75 85 68 72 60Z'/%3E%3Ccircle cx='60' cy='60' r='5'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='120' cy='0' r='16'/%3E%3Ccircle cx='0' cy='120' r='16'/%3E%3Ccircle cx='120' cy='120' r='16'/%3E%3C/g%3E%3C/svg%3E");
+  background-color: #f7f0e9;
+  /* embossed floral relief + fine linen grain, matching the invitation artwork */
+  background-image:
+    url("./assets/emboss-tile.svg"),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.32) 0px, rgba(255,255,255,0.32) 1px, rgba(150,125,115,0.05) 1px, rgba(150,125,115,0.05) 3px);
+  background-size: 250px 250px, auto;
 }
 
 /* Subtle royal damask pattern for deep maroon curtains and ceremony hall */
@@ -41,8 +45,12 @@
 
 /* Soft botanical wallpaper for hanging story gallery */
 .bg-story-botanical {
-  background-color: #f3e6d5;
-  background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23A87C64' stroke-width='0.75' stroke-opacity='0.14'%3E%3Cpath d='M40 140 Q52 95 45 55 Q35 72 28 85 M45 85 Q65 72 72 60'/%3E%3Ccircle cx='45' cy='48' r='8'/%3E%3Ccircle cx='74' cy='58' r='5'/%3E%3Cpath d='M135 160 Q125 110 140 70 Q150 85 160 95 M138 105 Q115 95 110 82'/%3E%3Ccircle cx='141' cy='62' r='7'/%3E%3Ccircle cx='108' cy='80' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-color: #f7f0e9;
+  /* embossed floral relief + fine linen grain, matching the invitation artwork */
+  background-image:
+    url("./assets/emboss-tile.svg"),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.32) 0px, rgba(255,255,255,0.32) 1px, rgba(150,125,115,0.05) 1px, rgba(150,125,115,0.05) 3px);
+  background-size: 250px 250px, auto;
 }
 
 /* Ornate turned brass roller shading */
@@ -172,4 +180,24 @@
   .animate-water-glint {
     animation: none;
   }
+}
+
+/* Royal, bold type for the Save-the-Date reveal section only */
+.royal-type {
+  --font-serif: "Playfair Display", "Noto Serif Devanagari", Georgia, "Times New Roman", serif;
+  --font-sans: "Cinzel", "Playfair Display", "Noto Serif Devanagari", Georgia, serif;
+}
+
+/* Hindi: Devanagari marks must stay attached to their letters, so no letter-spacing,
+   no fake italics, and a little more line height for the matras above and below */
+[lang="hi"] * {
+  letter-spacing: normal !important;
+}
+[lang="hi"] .italic {
+  font-style: normal;
+}
+[lang="hi"] .leading-\[1\.02\],
+[lang="hi"] .leading-tight,
+[lang="hi"] .leading-snug {
+  line-height: 1.45;
 }

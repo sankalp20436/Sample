@@ -29,22 +29,25 @@ export function TransparentCreamArtwork({
     img.onload = () => {
       if (!active) return;
       try {
-        const size = 520;
+        // Preserve the artwork's aspect ratio (a square canvas would stretch non-square art)
+        const scale = 520 / Math.max(img.naturalWidth, img.naturalHeight);
+        const width = Math.max(1, Math.round(img.naturalWidth * scale));
+        const height = Math.max(1, Math.round(img.naturalHeight * scale));
         const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
+        canvas.width = width;
+        canvas.height = height;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
-        ctx.drawImage(img, 0, 0, size, size);
-        const imgData = ctx.getImageData(0, 0, size, size);
+        ctx.drawImage(img, 0, 0, width, height);
+        const imgData = ctx.getImageData(0, 0, width, height);
         const data = imgData.data;
 
         // Sample average of the 4 outer corner pixels as background reference
         const corners = [
           0,
-          (size - 1) * 4,
-          (size - 1) * size * 4,
-          (size * size - 1) * 4,
+          (width - 1) * 4,
+          (height - 1) * width * 4,
+          (width * height - 1) * 4,
         ];
         let bgR = 0;
         let bgG = 0;
@@ -58,14 +61,14 @@ export function TransparentCreamArtwork({
         bgG /= 4;
         bgB /= 4;
 
-        const visited = new Uint8Array(size * size);
-        const queue = new Int32Array(size * size);
+        const visited = new Uint8Array(width * height);
+        const queue = new Int32Array(width * height);
         let head = 0;
         let tail = 0;
 
         const pushIfBg = (x: number, y: number) => {
-          if (x < 0 || x >= size || y < 0 || y >= size) return;
-          const idx = y * size + x;
+          if (x < 0 || x >= width || y < 0 || y >= height) return;
+          const idx = y * width + x;
           if (visited[idx]) return;
           const p = idx * 4;
           const dr = Math.abs(data[p] - bgR);
@@ -77,21 +80,21 @@ export function TransparentCreamArtwork({
           }
         };
 
-        for (let x = 0; x < size; x++) {
+        for (let x = 0; x < width; x++) {
           pushIfBg(x, 0);
-          pushIfBg(x, size - 1);
+          pushIfBg(x, height - 1);
         }
-        for (let y = 0; y < size; y++) {
+        for (let y = 0; y < height; y++) {
           pushIfBg(0, y);
-          pushIfBg(size - 1, y);
+          pushIfBg(width - 1, y);
         }
 
         while (head < tail) {
           const idx = queue[head++];
           const p = idx * 4;
           data[p + 3] = 0;
-          const x = idx % size;
-          const y = (idx - x) / size;
+          const x = idx % width;
+          const y = (idx - x) / width;
           pushIfBg(x + 1, y);
           pushIfBg(x - 1, y);
           pushIfBg(x, y + 1);
@@ -99,15 +102,15 @@ export function TransparentCreamArtwork({
         }
 
         // Soft 2-pass anti-aliased feather along foreground boundary
-        for (let y = 1; y < size - 1; y++) {
-          for (let x = 1; x < size - 1; x++) {
-            const idx = y * size + x;
+        for (let y = 1; y < height - 1; y++) {
+          for (let x = 1; x < width - 1; x++) {
+            const idx = y * width + x;
             if (visited[idx]) continue;
             if (
               visited[idx - 1] ||
               visited[idx + 1] ||
-              visited[idx - size] ||
-              visited[idx + size]
+              visited[idx - width] ||
+              visited[idx + width]
             ) {
               const p = idx * 4;
               const dr = Math.abs(data[p] - bgR);
@@ -144,6 +147,10 @@ export function TransparentCreamArtwork({
   );
 }
 
+/**
+ * Royal ceremonial elephant (transparent PNG). The artwork faces right;
+ * pass `flip` to face left.
+ */
 export function RoyalElephantCutout({
   flip = false,
   className = '',
@@ -154,12 +161,10 @@ export function RoyalElephantCutout({
   alt?: string;
 }) {
   return (
-    <TransparentCreamArtwork
+    <img
       src={ASSETS.royalElephant}
       alt={alt}
-      flip={flip}
-      className={className}
-      tolerance={34}
+      className={`${flip ? '-scale-x-100' : ''} select-none pointer-events-none object-contain ${className}`}
     />
   );
 }
@@ -273,7 +278,7 @@ export function ParchmentFloralBorder() {
       <div
         className="w-full h-9 border-y border-[#DFB989]/65 flex items-center"
         style={{
-          background: 'linear-gradient(180deg, #FBF0E1 0%, #F1DEC2 50%, #FBF0E1 100%)',
+          background: 'linear-gradient(180deg, #FAF5F0 0%, #EFE6DE 50%, #FAF5F0 100%)',
         }}
       >
         <div
@@ -394,7 +399,7 @@ export function CornerGarland({ flip = false, className = 'w-52 h-44' }: { flip?
 }
 
 export function TornPaperEdge({
-  topColor = '#F3E6D5',
+  topColor = '#F7F0E9',
   bottomColor = '#4D0821',
 }: {
   topColor?: string;

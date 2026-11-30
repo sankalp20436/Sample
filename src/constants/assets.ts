@@ -1,14 +1,41 @@
+import heroMandap from '../assets/images/hero_palace_mandap_1794848613141.jpg';
+import fountainPavilion from '../assets/images/fountain_pavilion_garden_1794848603135.jpg';
+import dateRevealFloral from '../assets/images/date_reveal_floral.png';
+import scrollLotusDivider from '../assets/images/scroll_lotus_divider.jpg';
+import fountainFloralDivider from '../assets/images/fountain_floral_divider.jpg';
+import scrollBackdropFlower from '../assets/images/scroll_backdrop_flower.png';
+import ceremonyCornerLeft from '../assets/images/ceremony_corner_left.png';
+import ceremonyCornerRight from '../assets/images/ceremony_corner_right.png';
+import curtainVine from '../assets/images/curtain_vine.png';
+import ceremonyDivider from '../assets/images/ceremony_divider.png';
+import ganeshCard from '../assets/images/ganesh_card.jpg';
+import plaqueLotus from '../assets/images/plaque_lotus.png';
+import ceremonySangeet from '../assets/images/ceremony_sangeet.png';
+import royalElephant from '../assets/images/royal_elephant.png';
+import lotusCrest from '../assets/images/lotus_floral_crest_1794848601855.jpg';
+import ceremonyHaldi from '../assets/images/ceremony_haldi.png';
+import ceremonyMehendi from '../assets/images/ceremony_mehendi.png';
+import ceremonyVivaah from '../assets/images/ceremony_vivaah.png';
+
 export const ASSETS = {
-  heroMandap: '/src/assets/images/hero_palace_mandap_1794848613141.jpg',
-  fountainPavilion: '/src/assets/images/fountain_pavilion_garden_1794848603135.jpg',
-  royalElephant: '/src/assets/images/royal_elephant_cream_1794848601638.jpg',
-  lotusCrest: '/src/assets/images/lotus_floral_crest_1794848601855.jpg',
-  ceremonyRing: '/src/assets/images/ceremony_ring_1794848603258.jpg',
-  ceremonyMehendi: '/src/assets/images/ceremony_mehendi_1794848603782.jpg',
-  ceremonyHaldi: '/src/assets/images/ceremony_haldi_1794848603648.jpg',
-  ceremonySangeet: '/src/assets/images/ceremony_sangeet_1794848678508.jpg',
-  ceremonyVivaah: '/src/assets/images/ceremony_vivaah_1794848659233.jpg',
-  ceremonyReception: '/src/assets/images/ceremony_reception_1794848610516.jpg',
+  heroMandap,
+  fountainPavilion,
+  royalElephant,
+  dateRevealFloral,
+  scrollLotusDivider,
+  ceremonySangeet,
+  plaqueLotus,
+  ganeshCard,
+  ceremonyDivider,
+  curtainVine,
+  ceremonyCornerLeft,
+  ceremonyCornerRight,
+  scrollBackdropFlower,
+  fountainFloralDivider,
+  lotusCrest,
+  ceremonyHaldi,
+  ceremonyMehendi,
+  ceremonyVivaah,
 } as const;
 
 export interface CeremonyItem {
@@ -25,70 +52,48 @@ export interface CeremonyItem {
 
 export const CEREMONIES: CeremonyItem[] = [
   {
-    id: 'ring-ceremony',
-    title: 'Ring Ceremony',
-    venue: 'Sharma Residence,',
-    city: 'Jaipur',
-    date: 'Sun, 29 Nov 2026',
-    time: '7:00 PM',
-    image: ASSETS.ceremonyRing,
-    coordinates: { lat: 26.8975, lng: 75.7865 },
-    addressNote: 'E-231, Ashok Vihar, Shyam Nagar, Jaipur, Rajasthan',
-  },
-  {
-    id: 'mehendi',
-    title: 'Mehendi',
-    venue: 'Sharma Residence,',
-    city: 'Jaipur',
-    date: 'Mon, 30 Nov 2026',
-    time: '11:00 AM',
-    image: ASSETS.ceremonyMehendi,
-    coordinates: { lat: 26.8975, lng: 75.7865 },
-    addressNote: 'E-231, Ashok Vihar, Shyam Nagar, Jaipur, Rajasthan',
-  },
-  {
     id: 'haldi',
     title: 'Haldi',
-    venue: 'Sharma Residence,',
-    city: 'Jaipur',
-    date: 'Mon, 30 Nov 2026',
-    time: '4:00 PM',
+    venue: 'Varma Residence,',
+    city: 'Varanasi',
+    date: 'Tue, 26 Jan 2027',
+    time: '11:00 AM',
     image: ASSETS.ceremonyHaldi,
-    coordinates: { lat: 26.8975, lng: 75.7865 },
-    addressNote: 'E-231, Ashok Vihar, Shyam Nagar, Jaipur, Rajasthan',
+    coordinates: { lat: 25.260415, lng: 82.956115 },
+    addressNote: 'Surbhi Nagar Colony, Kandwa, Varanasi, Uttar Pradesh',
   },
   {
-    id: 'sangeet',
-    title: 'Sangeet',
-    venue: 'Sharma Residence,',
-    city: 'Jaipur',
-    date: 'Mon, 30 Nov 2026',
-    time: '7:30 PM',
-    image: ASSETS.ceremonySangeet,
-    coordinates: { lat: 26.8975, lng: 75.7865 },
-    addressNote: 'E-231, Ashok Vihar, Shyam Nagar, Jaipur, Rajasthan',
+    id: 'mehendi-sangeet',
+    title: 'Mehendi & Sangeet',
+    venue: 'Varma Residence,',
+    city: 'Varanasi',
+    date: 'Tue, 26 Jan 2027',
+    time: '7:00 PM',
+    image: ASSETS.ceremonyMehendi,
+    coordinates: { lat: 25.260415, lng: 82.956115 },
+    addressNote: 'Surbhi Nagar Colony, Kandwa, Varanasi, Uttar Pradesh',
   },
   {
     id: 'vivaah',
     title: 'Vivaah',
-    venue: 'Sharma Residence,',
-    city: 'Jaipur',
-    date: 'Tue, 1 Dec 2026',
+    venue: 'Kamla Palace Lawn,',
+    city: 'Varanasi',
+    date: 'Wed, 27 Jan 2027',
     time: '8:00 PM',
     image: ASSETS.ceremonyVivaah,
-    coordinates: { lat: 26.8975, lng: 75.7865 },
-    addressNote: 'E-231, Ashok Vihar, Shyam Nagar, Jaipur, Rajasthan',
+    coordinates: { lat: 25.2589305, lng: 82.9565292 },
+    addressNote: 'Surabhi Nagar Colony, Amara Village, Awaleshpur, Kandwa, Varanasi, Uttar Pradesh 221106',
   },
   {
-    id: 'reception',
-    title: 'Reception',
-    venue: 'Sharma Residence,',
-    city: 'Jaipur',
-    date: 'Wed, 2 Dec 2026',
-    time: '8:00 PM',
-    image: ASSETS.ceremonyReception,
-    coordinates: { lat: 26.8975, lng: 75.7865 },
-    addressNote: 'E-231, Ashok Vihar, Shyam Nagar, Jaipur, Rajasthan',
+    id: 'vidaai',
+    title: 'Vidaai',
+    venue: 'Varma Residence,',
+    city: 'Varanasi',
+    date: 'Fri, 29 Jan 2027',
+    time: '9:00 AM',
+    image: ASSETS.ceremonySangeet, // placeholder until a Vidaai picture is ready
+    coordinates: { lat: 25.260415, lng: 82.956115 },
+    addressNote: 'Surbhi Nagar Colony, Kandwa, Varanasi, Uttar Pradesh',
   },
 ];
 

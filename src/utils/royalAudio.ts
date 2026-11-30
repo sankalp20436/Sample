@@ -2,8 +2,7 @@
  * Background music controller playing the uploaded instrumental flute track
  * "Jashn-E-Bahaara (Instrumental Flute)" smoothly in a loop.
  */
-const AUDIO_SRC =
-  '/assets/aistudio/Naveen_Kumar_-_Jashn_E_Bahaara_Instrumental_-_Flute__mp3.pm__84842dba.mp3';
+const AUDIO_SRC = '/assets/flute-instrumental.mp3';
 
 class RoyalAudioEngine {
   private audio: HTMLAudioElement | null = null;
@@ -14,37 +13,29 @@ class RoyalAudioEngine {
       const el = new Audio(AUDIO_SRC);
       el.loop = true;
       el.volume = 0.5;
-      el.preload = 'auto';
+      el.preload = 'metadata';
       this.audio = el;
     }
     return this.audio;
   }
 
-  public start(): boolean {
+  public async start(): Promise<boolean> {
     try {
-      const el = this.ensureAudio();
-      const playPromise = el.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          this.isPlaying = false;
-        });
-      }
+      await this.ensureAudio().play();
       this.isPlaying = true;
-      return true;
     } catch {
+      // Autoplay blocked or media failed to load
       this.isPlaying = false;
-      return false;
     }
+    return this.isPlaying;
   }
 
   public stop(): void {
     this.isPlaying = false;
-    if (this.audio) {
-      this.audio.pause();
-    }
+    this.audio?.pause();
   }
 
-  public toggle(): boolean {
+  public async toggle(): Promise<boolean> {
     if (this.isPlaying) {
       this.stop();
       return false;

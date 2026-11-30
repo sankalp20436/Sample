@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DC95"/><stop offset=".5" stop-color="#C99137"/><stop offset="1" stop-color="#8C5B16"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B1B3D"/><stop offset="1" stop-color="#5E0B28"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E2"/><stop offset="1" stop-color="#F0DDB8"/></linearGradient>
+  </defs>
+  <!-- carrying pole -->
+  <path d="M8 96 C40 84 70 88 100 92 L320 92 C350 88 380 84 412 96 C380 100 350 102 320 104 L100 104 C70 102 40 100 8 96Z" fill="url(#g)" stroke="#6D430C" stroke-width="2"/>
+  <circle cx="10" cy="96" r="7" fill="url(#g)" stroke="#6D430C" stroke-width="1.6"/><circle cx="410" cy="96" r="7" fill="url(#g)" stroke="#6D430C" stroke-width="1.6"/>
+  <!-- dome canopy -->
+  <path d="M210 14 C204 26 204 34 210 40 C216 34 216 26 210 14Z" fill="url(#g)" stroke="#6D430C" stroke-width="1.4"/>
+  <path d="M120 96 C120 58 160 40 210 40 C260 40 300 58 300 96Z" fill="url(#m)" stroke="#C9963E" stroke-width="3"/>
+  <path d="M150 94 C152 66 176 52 210 52 C244 52 268 66 270 94" stroke="#F4D392" stroke-opacity=".6" stroke-width="1.6"/>
+  <path d="M210 42 L210 94 M180 48 Q172 70 170 94 M240 48 Q248 70 250 94" stroke="#F4D392" stroke-opacity=".45" stroke-width="1.4"/>
+  <!-- scalloped valance -->
+  <path d="M112 96 L308 96 L308 112 Q296 128 284 112 Q272 128 260 112 Q248 128 236 112 Q224 128 212 112 Q200 128 188 112 Q176 128 164 112 Q152 128 140 112 Q128 128 116 112 L112 112Z" fill="url(#g)" stroke="#6D430C" stroke-width="1.6"/>
+  <!-- cabin -->
+  <path d="M124 112 L296 112 L290 250 L130 250Z" fill="url(#m)" stroke="#C9963E" stroke-width="3"/>
+  <path d="M170 236 L170 168 C170 142 190 132 210 120 C230 132 250 142 250 168 L250 236Z" fill="url(#c)" stroke="url(#g)" stroke-width="4"/>
+  <!-- curtains in the window -->
+  <path d="M174 234 L174 170 C174 150 188 140 204 130 C200 170 190 205 174 234Z" fill="#E58AA4" stroke="#B83E63" stroke-width="1"/>
+  <path d="M246 234 L246 170 C246 150 232 140 216 130 C220 170 230 205 246 234Z" fill="#E58AA4" stroke="#B83E63" stroke-width="1"/>
+  <!-- gold motifs on the cabin -->
+  <g fill="#F3CF7A"><circle cx="146" cy="150" r="4"/><circle cx="146" cy="186" r="4"/><circle cx="146" cy="222" r="4"/><circle cx="274" cy="150" r="4"/><circle cx="274" cy="186" r="4"/><circle cx="274" cy="222" r="4"/></g>
+  <!-- base -->
+  <path d="M112 250 L308 250 L300 276 L120 276Z" fill="url(#g)" stroke="#6D430C" stroke-width="2"/>
+  <path d="M130 263 L290 263" stroke="#FBE6A8" stroke-width="1.4" opacity=".8"/>
+  <path d="M136 276 L132 300 L150 300 L150 276 M270 276 L270 300 L288 300 L284 276" fill="url(#g)" stroke="#6D430C" stroke-width="1.6"/>
+  <!-- marigold garlands -->
+  <g fill="#F5A21B" stroke="#C96A08" stroke-width=".8">
+    <circle cx="124" cy="126" r="7"/><circle cx="122" cy="142" r="7"/><circle cx="121" cy="158" r="7"/><circle cx="120" cy="174" r="7"/><circle cx="120" cy="190" r="7"/>
+    <circle cx="296" cy="126" r="7"/><circle cx="298" cy="142" r="7"/><circle cx="299" cy="158" r="7"/><circle cx="300" cy="174" r="7"/><circle cx="300" cy="190" r="7"/>
+  </g>
+  <g fill="#FFFDF4" stroke="#D9C9A0" stroke-width=".7"><circle cx="120" cy="204" r="5"/><circle cx="300" cy="204" r="5"/></g>
+  <path d="M120 209 L116 226 L124 226Z M300 209 L296 226 L304 226Z" fill="#9B1B3D"/>
+  <!-- flowers and petals on the ground -->
+  <g>
+    <ellipse cx="210" cy="318" rx="150" ry="10" fill="#5E0B28" opacity=".08"/>
+    <g fill="#E8809C"><circle cx="96" cy="312" r="9"/><circle cx="324" cy="312" r="9"/><circle cx="210" cy="322" r="8"/></g>
+    <g fill="#F4A5B8"><circle cx="90" cy="306" r="5"/><circle cx="102" cy="318" r="5"/><circle cx="318" cy="306" r="5"/><circle cx="330" cy="318" r="5"/><circle cx="204" cy="316" r="4.5"/><circle cx="216" cy="328" r="4.5"/></g>
+    <g fill="#F4CC72"><circle cx="96" cy="312" r="3"/><circle cx="324" cy="312" r="3"/><circle cx="210" cy="322" r="2.6"/></g>
+    <g fill="#7D9747"><ellipse cx="74" cy="318" rx="12" ry="4.5" transform="rotate(-20 74 318)"/><ellipse cx="346" cy="318" rx="12" ry="4.5" transform="rotate(20 346 318)"/><ellipse cx="186" cy="328" rx="10" ry="4" transform="rotate(15 186 328)"/><ellipse cx="236" cy="326" rx="10" ry="4" transform="rotate(-15 236 326)"/></g>
+    <g fill="#F5A21B"><circle cx="150" cy="324" r="5"/><circle cx="270" cy="324" r="5"/><circle cx="56" cy="326" r="4"/><circle cx="366" cy="326" r="4"/></g>
+  </g>
+</svg>

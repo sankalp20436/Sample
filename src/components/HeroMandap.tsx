@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ASSETS } from '../constants/assets';
+import { useLang } from '../i18n';
 import {
   DiyaTwinkleLights,
   FlyingTwilightBirds,
@@ -48,6 +49,7 @@ const HERO_RIPPLE_CENTERS = [
 
 export function HeroMandap({ revealNames }: HeroMandapProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useLang();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
@@ -63,7 +65,7 @@ export function HeroMandap({ revealNames }: HeroMandapProps) {
       className="relative w-full min-h-[100vh] sm:min-h-[108vh] overflow-hidden flex flex-col items-center justify-start"
       style={{
         background:
-          'linear-gradient(180deg, #E2C5E2 0%, #F2C9D7 24%, #FADDD2 50%, #F7EBDC 100%)',
+          'linear-gradient(180deg, #E2C5E2 0%, #F2C9D7 24%, #FADDD2 50%, #F7F0E9 100%)',
       }}
     >
       {/* Flying Silhouette Birds in the Pastel Sunset Sky */}
@@ -74,22 +76,37 @@ export function HeroMandap({ revealNames }: HeroMandapProps) {
         style={{ y: titleY, opacity: titleOpacity }}
         className="relative z-20 pt-[6.5vh] sm:pt-[8vh] pb-4 px-6 text-center select-none"
       >
-        <h1 className="font-serif italic font-normal text-[#3D1A25] tracking-wide leading-tight text-[clamp(2.75rem,5.4vw,4.75rem)]">
+        {/* Couple names stacked on three lines: Aakriti / & / Gaurav */}
+        <h1
+          aria-label={t('coupleNames')}
+          className="font-serif italic font-normal text-[#3D1A25] tracking-wide leading-[1.02] text-[clamp(3.5rem,9vw,6.5rem)]"
+        >
           <motion.span
+            aria-hidden="true"
             initial={{ opacity: 0, y: 18 }}
             animate={revealNames ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ duration: 0.75, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-block"
+            className="block"
           >
-            Ankita
-          </motion.span>{' '}
+            {t('brideFirst')}
+          </motion.span>
           <motion.span
+            aria-hidden="true"
+            initial={{ opacity: 0, y: 14 }}
+            animate={revealNames ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ duration: 0.7, delay: 0.62, ease: [0.16, 1, 0.3, 1] }}
+            className="block text-[0.52em] leading-[1.25] text-[#7A2740]"
+          >
+            {t('and')}
+          </motion.span>
+          <motion.span
+            aria-hidden="true"
             initial={{ opacity: 0, y: 18 }}
             animate={revealNames ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-            transition={{ duration: 0.85, delay: 0.78, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-block"
+            transition={{ duration: 0.85, delay: 0.88, ease: [0.16, 1, 0.3, 1] }}
+            className="block"
           >
-            &amp; Kaushik
+            {t('groomFirst')}
           </motion.span>
         </h1>
       </motion.div>
@@ -129,7 +146,7 @@ export function HeroMandap({ revealNames }: HeroMandapProps) {
       {/* Smooth feathered transition into the parchment section below */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 sm:h-36 bg-gradient-to-t from-[#F7EBDC] via-[#F7EBDC]/75 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 sm:h-36 bg-gradient-to-t from-[#F7F0E9] via-[#F7F0E9]/75 to-transparent"
       />
     </section>
   );

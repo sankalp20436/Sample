@@ -58,7 +58,17 @@ export function FountainShowcase() {
           initial={{ opacity: 0, scale: 0.96, y: 20 }}
           animate={isInView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.96, y: 20 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full overflow-hidden rounded-t-[24px] rounded-b-[140px] sm:rounded-b-[260px] md:rounded-b-[340px] shadow-[0_24px_50px_rgba(77,8,33,0.16)] border border-[#DFB989]/50"
+          style={{
+            // melt every edge of the photo into the embossed cream page instead of a hard card edge
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%)',
+            WebkitMaskComposite: 'source-in',
+            maskImage:
+              'linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%)',
+            maskComposite: 'intersect',
+          }}
+          className="relative w-full overflow-hidden"
+
         >
           <img
             src={ASSETS.fountainPavilion}
@@ -79,10 +89,6 @@ export function FountainShowcase() {
           {/* Twinkling Brass Lanterns & Gazebo Chandelier */}
           <DiyaTwinkleLights lights={FOUNTAIN_LIGHTS} />
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#F7EBDC]/45 to-transparent"
-          />
         </motion.div>
       </div>
     </section>

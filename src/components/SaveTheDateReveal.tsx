@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { RoyalElephantCutout } from './RoyalOrnaments';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { ASSETS } from '../constants/assets';
+import { DATE_REELS, useLang } from '../i18n';
+import { RoyalElephantCutout, TransparentCreamArtwork } from './RoyalOrnaments';
 
 interface SlotReelProps {
   items: string[];
@@ -11,189 +13,250 @@ interface SlotReelProps {
 }
 
 /**
- * Ornate Mughal scalloped maroon lotus crest with rising pink buds matching the reference image.
+ * Painted maroon lotus crest with rising rosebuds and vines.
  */
 function MaroonLotusCrest() {
   return (
-    <svg viewBox="0 0 380 210" fill="none" className="w-[260px] sm:w-[340px] h-auto select-none pointer-events-none" aria-hidden="true">
-      {/* Arching Gold & Olive Botanical Stems */}
-      <g stroke="#6D7D43" strokeWidth="2.2" strokeLinecap="round">
-        <path d="M190 150 L190 30" />
-        <path d="M190 150 C150 155, 118 135, 92 104" />
-        <path d="M190 150 C230 155, 262 135, 288 104" />
-        <path d="M150 152 C110 165, 76 154, 48 132" />
-        <path d="M230 152 C270 165, 304 154, 332 132" />
-        <path d="M168 158 C132 178, 92 176, 62 162" />
-        <path d="M212 158 C248 178, 288 176, 318 162" />
-        <path d="M190 76 Q170 58 162 42" />
-        <path d="M190 76 Q210 58 218 42" />
-      </g>
-
-      {/* Gold Scroll Accents */}
-      <g stroke="#C6923B" strokeWidth="1.4" strokeLinecap="round">
-        <path d="M142 118 C126 108, 126 92, 138 90" />
-        <path d="M238 118 C254 108, 254 92, 242 90" />
-        <path d="M114 148 C96 140, 88 124, 98 118" />
-        <path d="M266 148 C284 140, 292 124, 282 118" />
-      </g>
-
-      {/* Leaves */}
-      {[
-        [152, 165, -24],
-        [228, 165, 24],
-        [114, 152, -32],
-        [266, 152, 32],
-        [96, 128, -42],
-        [284, 128, 42],
-        [178, 86, -28],
-        [202, 86, 28],
-      ].map(([x, y, rot], idx) => (
-        <path
-          key={idx}
-          d={`M ${x} ${y} C ${x - 14} ${y - 7}, ${x - 24} ${y - 2}, ${x - 26} ${y + 5} C ${x - 16} ${y + 10}, ${x - 4} ${y + 6}, ${x} ${y} Z`}
-          transform={`rotate(${rot} ${x} ${y})`}
-          fill="#677D44"
-          stroke="#C89643"
-          strokeWidth="0.9"
-        />
-      ))}
-
-      {/* Pink Lotus Buds around Crest */}
-      {[
-        [190, 24, 0, 1.05],
-        [162, 40, -28, 0.85],
-        [218, 40, 28, 0.85],
-        [92, 98, -42, 0.95],
-        [288, 98, 42, 0.95],
-        [44, 126, -58, 0.9],
-        [336, 126, 58, 0.9],
-        [58, 160, -76, 0.8],
-        [322, 160, 76, 0.8],
-      ].map(([cx, cy, rot, sc], idx) => (
-        <g key={idx} transform={`translate(${cx}, ${cy}) rotate(${rot}) scale(${sc})`}>
-          <path d="M0 -16 C-8 -6, -8 6, 0 11 C8 6, 8 -6, 0 -16Z" fill="#F4A5B8" stroke="#9C2E4A" strokeWidth="1" />
-          <path d="M-3 -10 C-11 -4, -10 7, -1 11 Z" fill="#DA6A89" stroke="#9C2E4A" strokeWidth="0.8" />
-          <path d="M3 -10 C11 -4, 10 7, 1 11 Z" fill="#DA6A89" stroke="#9C2E4A" strokeWidth="0.8" />
-          <path d="M-5 8 Q0 14 5 8" stroke="#677D44" strokeWidth="2.4" fill="none" />
-        </g>
-      ))}
-
-      {/* Center Grand Crimson & Gold Lotus */}
-      <g transform="translate(190, 134)">
-        <path d="M0 -54 C-16 -28, -14 8, 0 22 C14 8, 16 -28, 0 -54Z" fill="#7D0928" stroke="#E5B964" strokeWidth="1.5" />
-        <path d="M-7 -42 C-34 -34, -38 8, -9 22 C-2 10, -2 -18, -7 -42Z" fill="#680520" stroke="#E5B964" strokeWidth="1.3" />
-        <path d="M7 -42 C34 -34, 38 8, 9 22 C2 10, 2 -18, 7 -42Z" fill="#680520" stroke="#E5B964" strokeWidth="1.3" />
-        <path d="M-18 -24 C-52 -24, -56 10, -16 24 C-6 14, -10 -4, -18 -24Z" fill="#520318" stroke="#E5B964" strokeWidth="1.2" />
-        <path d="M18 -24 C52 -24, 56 10, 16 24 C6 14, 10 -4, 18 -24Z" fill="#520318" stroke="#E5B964" strokeWidth="1.2" />
-        {/* Lower Sepals */}
-        <path d="M0 16 C-12 28, -28 24, -22 34 C-10 38, -2 30, 0 24 C2 30, 10 38, 22 34 C28 24, 12 28, 0 16Z" fill="#8A1032" stroke="#E5B964" strokeWidth="1.1" />
-        <path d="M0 24 L-7 39 L0 48 L7 39 Z" fill="#6D0824" stroke="#E5B964" strokeWidth="1.1" />
-        {/* Inner Gold Stamen Glow */}
-        <ellipse cx="0" cy="14" rx="12" ry="6" fill="#F2C879" fillOpacity="0.9" />
-      </g>
-    </svg>
+    <TransparentCreamArtwork
+      src={ASSETS.dateRevealFloral}
+      alt="Painted lotus and rosebud floral crest"
+      tolerance={30}
+      className="w-[280px] sm:w-[380px] h-auto"
+    />
   );
 }
 
 /**
- * Dual-cannon party popper confetti canvas burst when the wedding date is revealed.
+ * Real flower-petal shower for the date reveal. Rose, marigold and jasmine petals are fired up from
+ * both sides and the centre, then flutter down on the air: each one slows against drag, sways side to
+ * side, tumbles in 3D (its face foreshortens as it turns and darkens on the back), and a few whole
+ * marigold heads drop faster. A gentle rain of petals keeps falling from above for a few seconds.
  */
 function PartyPopperConfetti({ active }: { active: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (!active) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const width = canvas.offsetWidth;
     const height = canvas.offsetHeight;
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.scale(dpr, dpr);
 
-    const colors = ['#D4A24E', '#FCE5A2', '#6D1230', '#A31D46', '#F4A5B8', '#FFFFFF', '#E58F4B'];
+    const unit = Math.min(1.25, Math.max(0.7, width / 900)); // petal scale for the screen size
 
-    interface Particle {
+    type Kind = 'rose' | 'marigold' | 'jasmine' | 'deepRose' | 'head';
+    const PALETTE: Record<Exclude<Kind, 'head'>, [string, string]> = {
+      rose: ['#FAD0DB', '#E3708F'],
+      deepRose: ['#C83A5C', '#7E0F2D'],
+      marigold: ['#FFC24A', '#EA7D0A'],
+      jasmine: ['#FFFFFA', '#EADFC2'],
+    };
+
+    interface Petal {
+      kind: Kind;
       x: number;
       y: number;
       vx: number;
       vy: number;
-      w: number;
-      h: number;
-      color: string;
-      rot: number;
-      vRot: number;
+      size: number;
+      spin: number; // in-plane rotation
+      spinV: number;
+      flip: number; // 3D tumble phase
+      flipV: number;
+      swayPhase: number;
+      swayFreq: number;
+      swayAmp: number;
+      fall: number; // terminal fall speed px/s
+      drag: number;
+      age: number;
       life: number;
-      maxLife: number;
-      shape: 'rect' | 'circle' | 'ribbon';
     }
 
-    const particles: Particle[] = [];
-    const spawnBurst = (originX: number, originY: number, dir: 1 | -1) => {
-      for (let i = 0; i < 65; i++) {
-        const angle = (dir === 1 ? -Math.PI / 3 : (-2 * Math.PI) / 3) + (Math.random() - 0.5) * 0.95;
-        const speed = 6 + Math.random() * 11;
-        particles.push({
-          x: originX,
-          y: originY,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 2.5,
-          w: 6 + Math.random() * 6,
-          h: 4 + Math.random() * 8,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.28,
-          life: 0,
-          maxLife: 115 + Math.random() * 45,
-          shape: Math.random() > 0.72 ? 'circle' : Math.random() > 0.4 ? 'ribbon' : 'rect',
-        });
+    const petals: Petal[] = [];
+    const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+    const pickKind = (): Kind => {
+      const r = Math.random();
+      if (r < 0.34) return 'rose';
+      if (r < 0.52) return 'deepRose';
+      if (r < 0.8) return 'marigold';
+      if (r < 0.95) return 'jasmine';
+      return 'head';
+    };
+
+    const makePetal = (x: number, y: number, vx: number, vy: number): Petal => {
+      const kind = pickKind();
+      const heavy = kind === 'head';
+      return {
+        kind,
+        x,
+        y,
+        vx,
+        vy,
+        size: (heavy ? rnd(26, 34) : kind === 'jasmine' ? rnd(10, 15) : rnd(15, 25)) * unit,
+        spin: rnd(0, Math.PI * 2),
+        spinV: rnd(-1.6, 1.6),
+        flip: rnd(0, Math.PI * 2),
+        flipV: rnd(3.6, 7.5),
+        swayPhase: rnd(0, Math.PI * 2),
+        swayFreq: rnd(1.8, 3.4),
+        swayAmp: rnd(35, 95),
+        fall: heavy ? rnd(230, 300) : rnd(125, 210),
+        drag: heavy ? rnd(1.6, 2.2) : rnd(2.3, 3.6),
+        age: 0,
+        life: rnd(3.4, 5),
+      };
+    };
+
+    const burst = (ox: number, oy: number, dir: -1 | 0 | 1, count: number) => {
+      for (let i = 0; i < count; i++) {
+        const base = dir === 1 ? -Math.PI / 3 : dir === -1 ? (-2 * Math.PI) / 3 : -Math.PI / 2;
+        const spread = dir === 0 ? 1.5 : 0.95;
+        const ang = base + (Math.random() - 0.5) * spread;
+        const sp = rnd(520, 1250) * unit;
+        petals.push(makePetal(ox, oy, Math.cos(ang) * sp, Math.sin(ang) * sp));
       }
     };
 
-    // Fire party poppers from left, right, and center plaques
-    spawnBurst(width * 0.18, height * 0.72, 1);
-    spawnBurst(width * 0.82, height * 0.72, -1);
-    spawnBurst(width * 0.5, height * 0.65, Math.random() > 0.5 ? 1 : -1);
+    burst(width * 0.18, height * 0.74, 1, 42);
+    burst(width * 0.82, height * 0.74, -1, 42);
+    burst(width * 0.5, height * 0.68, 0, 34);
+
+    const SHOWER_MS = 2000;
+    let showerCarry = 0;
+
+    const drawPetalPath = (L: number, Wd: number, notch: boolean) => {
+      ctx.beginPath();
+      ctx.moveTo(0, -L / 2);
+      if (notch) {
+        ctx.quadraticCurveTo(Wd * 0.18, -L * 0.5 + L * 0.09, Wd * 0.34, -L * 0.46);
+        ctx.bezierCurveTo(Wd * 0.95, -L * 0.3, Wd * 0.8, L * 0.3, 0, L / 2);
+        ctx.bezierCurveTo(-Wd * 0.8, L * 0.3, -Wd * 0.95, -L * 0.3, -Wd * 0.34, -L * 0.46);
+        ctx.quadraticCurveTo(-Wd * 0.18, -L * 0.5 + L * 0.09, 0, -L / 2);
+      } else {
+        ctx.bezierCurveTo(Wd * 0.95, -L * 0.28, Wd * 0.7, L * 0.34, 0, L / 2);
+        ctx.bezierCurveTo(-Wd * 0.7, L * 0.34, -Wd * 0.95, -L * 0.28, 0, -L / 2);
+      }
+      ctx.closePath();
+    };
+
+    const drawPetal = (c1: string, c2: string, L: number, Wd: number, notch: boolean, shade: number) => {
+      const g = ctx.createLinearGradient(0, -L / 2, 0, L / 2);
+      g.addColorStop(0, c1);
+      g.addColorStop(1, c2);
+      drawPetalPath(L, Wd, notch);
+      ctx.fillStyle = g;
+      ctx.fill();
+      // vein + soft edge so it reads as a real petal rather than a flat shape
+      ctx.strokeStyle = 'rgba(90,20,40,0.16)';
+      ctx.lineWidth = 0.7;
+      ctx.beginPath();
+      ctx.moveTo(0, -L * 0.34);
+      ctx.lineTo(0, L * 0.4);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(120,40,60,0.12)';
+      ctx.lineWidth = 0.6;
+      drawPetalPath(L, Wd, notch);
+      ctx.stroke();
+      if (shade > 0) {
+        ctx.fillStyle = `rgba(60,10,25,${shade})`;
+        drawPetalPath(L, Wd, notch);
+        ctx.fill();
+      }
+    };
 
     let rafId = 0;
-    const render = () => {
+    let last = performance.now();
+    const start = last;
+
+    const render = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
       ctx.clearRect(0, 0, width, height);
+
+      // keep a gentle rain of petals falling from the top for a few seconds
+      if (now - start < SHOWER_MS) {
+        showerCarry += dt * 18;
+        while (showerCarry >= 1) {
+          showerCarry -= 1;
+          petals.push(makePetal(rnd(0, width), -20, rnd(-40, 40), rnd(120, 220)));
+        }
+      }
+
       let alive = false;
-
-      for (const p of particles) {
-        if (p.life >= p.maxLife) continue;
+      for (const p of petals) {
+        if (p.age >= p.life || p.y > height + 50) continue;
         alive = true;
-        p.life += 1;
-        p.vy += 0.22; // gravity
-        p.vx *= 0.985; // air drag
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vRot;
+        p.age += dt;
 
-        const alpha = Math.max(0, 1 - Math.pow(p.life / p.maxLife, 2));
+        // velocity eases toward the "drifting on air" velocity: a slow fall plus a side-to-side sway
+        const targetVx = Math.sin(p.age * p.swayFreq + p.swayPhase) * p.swayAmp;
+        const targetVy = p.fall * (0.75 + 0.35 * Math.abs(Math.cos(p.flip))); // falls faster edge-on
+        const k = 1 - Math.exp(-p.drag * dt);
+        p.vx += (targetVx - p.vx) * k;
+        p.vy += (targetVy - p.vy) * k;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.spin += (p.spinV + p.vx * 0.004) * dt;
+        p.flip += p.flipV * dt;
+
+        const face = Math.cos(p.flip); // 1 = facing us, 0 = edge-on, -1 = showing its back
+        const squash = Math.max(0.12, Math.abs(face));
+        const fadeOut = Math.min(1, (p.life - p.age) / 1.1);
+        const fadeIn = Math.min(1, p.age / 0.12);
+        const shade = face < 0 ? 0.2 : 0;
+
         ctx.save();
-        ctx.globalAlpha = alpha;
+        ctx.globalAlpha = Math.max(0, fadeOut) * fadeIn;
         ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
+        ctx.rotate(p.spin);
+        ctx.scale(1, squash);
 
-        if (p.shape === 'circle') {
+        // soft contact shadow so the petal sits in the scene
+        ctx.shadowColor = 'rgba(60,20,20,0.22)';
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetY = 2;
+
+        if (p.kind === 'head') {
+          // whole marigold flower head: rings of petals around a darker eye
+          for (let ring = 0; ring < 2; ring++) {
+            const n = ring === 0 ? 13 : 9;
+            for (let i = 0; i < n; i++) {
+              ctx.save();
+              ctx.rotate((i / n) * Math.PI * 2 + ring * 0.25);
+              ctx.translate(0, -p.size * (ring === 0 ? 0.28 : 0.17));
+              drawPetal(
+                ring === 0 ? '#FFC24A' : '#FFD369',
+                ring === 0 ? '#E8760A' : '#F09A1C',
+                p.size * (ring === 0 ? 0.62 : 0.46),
+                p.size * 0.2,
+                false,
+                shade,
+              );
+              ctx.restore();
+            }
+          }
+          ctx.shadowColor = 'transparent';
+          ctx.fillStyle = '#B85A06';
           ctx.beginPath();
-          ctx.arc(0, 0, p.w * 0.42, 0, Math.PI * 2);
+          ctx.arc(0, 0, p.size * 0.1, 0, Math.PI * 2);
           ctx.fill();
-        } else if (p.shape === 'ribbon') {
-          ctx.fillRect(-p.w * 0.7, -p.h * 0.25, p.w * 1.4, p.h * 0.5);
         } else {
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          const [c1, c2] = PALETTE[p.kind];
+          const rosey = p.kind === 'rose' || p.kind === 'deepRose';
+          drawPetal(c1, c2, p.size, p.size * (rosey ? 0.78 : p.kind === 'jasmine' ? 0.5 : 0.46), rosey, shade);
         }
         ctx.restore();
       }
 
-      if (alive) {
+      if (alive || now - start < SHOWER_MS) {
         rafId = requestAnimationFrame(render);
       } else {
         ctx.clearRect(0, 0, width, height);
@@ -211,6 +274,25 @@ function PartyPopperConfetti({ active }: { active: boolean }) {
       ref={canvasRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 w-full h-full z-30"
+    />
+  );
+}
+
+/** The pink lotus from the centre of the scroll divider, shown on each plaque until the date is revealed */
+function HiddenDateLotus() {
+  return (
+    <motion.img
+      src={ASSETS.plaqueLotus}
+      alt=""
+      draggable={false}
+      className="h-[64px] w-auto select-none"
+      style={{
+        // soften the cut ends of the vine on either side of the flower
+        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)',
+        maskImage: 'linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)',
+      }}
+      animate={{ scale: [1, 1.05, 1] }}
+      transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
     />
   );
 }
@@ -238,7 +320,7 @@ function ScallopedPlaque({ items, spinning, revealed, duration, label }: SlotRee
             strokeWidth="0.8"
           />
         </svg>
-        <span className="relative z-10 font-serif font-semibold text-[11px] sm:text-xs tracking-[0.22em] text-[#5C1726] uppercase">
+        <span className="relative z-10 font-serif font-bold text-[11px] sm:text-xs tracking-[0.22em] text-[#5C1726] uppercase">
           {label}
         </span>
       </div>
@@ -268,6 +350,22 @@ function ScallopedPlaque({ items, spinning, revealed, duration, label }: SlotRee
 
         {/* Slot Machine Reel Window */}
         <div className="relative z-10 h-[68px] w-[124px] sm:w-[152px] overflow-hidden flex items-start justify-center mt-1">
+          {/* While the date is hidden, a lotus rests in the window; it fades away as the reel spins */}
+          <AnimatePresence>
+            {!spinning && !revealed && (
+              <motion.div
+                key="hidden-flower"
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.7, rotate: 20 }}
+                transition={{ duration: 0.4 }}
+                className="absolute inset-0 flex items-center justify-center"
+                aria-hidden="true"
+              >
+                <HiddenDateLotus />
+              </motion.div>
+            )}
+          </AnimatePresence>
           {(spinning || revealed) && (
             <motion.div
               initial={{ y: 0 }}
@@ -282,7 +380,7 @@ function ScallopedPlaque({ items, spinning, revealed, duration, label }: SlotRee
                 <div
                   key={`${val}-${idx}`}
                   style={{ height: `${rowHeight}px` }}
-                  className="flex items-center justify-center w-full font-serif font-semibold text-3xl sm:text-[42px] text-[#FAF0E2] tracking-wider tabular-nums select-none"
+                  className="flex items-center justify-center w-full font-serif font-bold text-3xl sm:text-[42px] text-[#FAF0E2] tracking-wider tabular-nums select-none"
                 >
                   {val}
                 </div>
@@ -295,12 +393,12 @@ function ScallopedPlaque({ items, spinning, revealed, duration, label }: SlotRee
   );
 }
 
-const DATE_REEL = ['07', '19', '14', '22', '11', '10', '05', '28', '01'];
-const MONTH_REEL = ['JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'JAN', 'MAY', 'NOV', 'DEC'];
-const YEAR_REEL = ['2022', '2023', '2024', '2025', '2024', '2025', '2026'];
 
 export function SaveTheDateReveal() {
   const [phase, setPhase] = useState<'idle' | 'spinning' | 'revealed'>('idle');
+  const reducedMotion = useReducedMotion() ?? false;
+  const { t, lang } = useLang();
+  const reels = DATE_REELS[lang];
 
   const handleReveal = () => {
     if (phase !== 'idle') return;
@@ -311,7 +409,7 @@ export function SaveTheDateReveal() {
   };
 
   return (
-    <section className="relative w-full py-10 sm:py-14 px-4 flex flex-col items-center justify-center overflow-hidden">
+    <section className="royal-type relative w-full py-10 sm:py-14 px-4 flex flex-col items-center justify-center overflow-hidden">
       {/* Party Popper Confetti Effect on Reveal */}
       <PartyPopperConfetti active={phase === 'revealed'} />
 
@@ -325,31 +423,30 @@ export function SaveTheDateReveal() {
         {/* Left Ceremonial Elephant (facing right) */}
         <div className="hidden lg:block shrink-0 -mr-10 xl:-mr-12 -mb-5 relative z-20">
           <RoyalElephantCutout
-            flip
             alt="Left royal elephant"
-            className="w-52 xl:w-60 h-52 xl:h-60"
+            className="w-80 xl:w-96 h-80 xl:h-96"
           />
         </div>
 
         {/* 3 Scalloped Date Cartouches */}
         <div className="relative z-10 flex flex-wrap sm:flex-nowrap items-center justify-center gap-4 sm:gap-6">
           <ScallopedPlaque
-            label="Date"
-            items={DATE_REEL}
+            label={t('dateLabel')}
+            items={reels.date}
             spinning={phase === 'spinning'}
             revealed={phase === 'revealed'}
             duration={1.35}
           />
           <ScallopedPlaque
-            label="Month"
-            items={MONTH_REEL}
+            label={t('monthLabel')}
+            items={reels.month}
             spinning={phase === 'spinning'}
             revealed={phase === 'revealed'}
             duration={1.68}
           />
           <ScallopedPlaque
-            label="Year"
-            items={YEAR_REEL}
+            label={t('yearLabel')}
+            items={reels.year}
             spinning={phase === 'spinning'}
             revealed={phase === 'revealed'}
             duration={1.98}
@@ -359,15 +456,16 @@ export function SaveTheDateReveal() {
         {/* Right Ceremonial Elephant (facing left) */}
         <div className="hidden lg:block shrink-0 -ml-10 xl:-ml-12 -mb-5 relative z-20">
           <RoyalElephantCutout
+            flip
             alt="Right royal elephant"
-            className="w-52 xl:w-60 h-52 xl:h-60"
+            className="w-80 xl:w-96 h-80 xl:h-96"
           />
         </div>
 
         {/* Mobile/Tablet Paired Elephants */}
         <div className="flex lg:hidden items-center justify-center gap-8 mt-4">
-          <RoyalElephantCutout flip alt="Left royal elephant" className="w-28 h-28 sm:w-36 sm:h-36" />
-          <RoyalElephantCutout alt="Right royal elephant" className="w-28 h-28 sm:w-36 sm:h-36" />
+          <RoyalElephantCutout alt="Left royal elephant" className="w-44 h-44 sm:w-72 sm:h-72" />
+          <RoyalElephantCutout flip alt="Right royal elephant" className="w-44 h-44 sm:w-72 sm:h-72" />
         </div>
       </div>
 
@@ -379,16 +477,57 @@ export function SaveTheDateReveal() {
               key="reveal-btn"
               type="button"
               onClick={handleReveal}
-              initial={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.92 }}
-              transition={{ duration: 0.25 }}
-              className="cursor-pointer group relative w-[240px] h-[54px] sm:w-[272px] sm:h-[58px] flex items-center justify-center transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#680425]"
+              initial={{ opacity: 0, scale: 0.9, y: 0 }}
+              animate={
+                reducedMotion
+                  ? { opacity: 1, scale: 1, y: 0 }
+                  : { opacity: 1, scale: [1, 1.035, 1], y: [0, -4, 0] }
+              }
+              // exit needs its own one-shot transition: the looping scale/y above would never finish
+              exit={{ opacity: 0, scale: 0.92, y: 0, transition: { duration: 0.25 } }}
+              transition={
+                reducedMotion
+                  ? { duration: 0.25 }
+                  : {
+                      opacity: { duration: 0.4 },
+                      scale: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' },
+                      y: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' },
+                    }
+              }
+              whileHover={{ scale: 1.06 }}
+              whileTap={{ scale: 0.96 }}
+              className="cursor-pointer group relative w-[240px] h-[54px] sm:w-[272px] sm:h-[58px] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#680425]"
             >
+              {/* Breathing golden glow behind the button */}
+              {!reducedMotion && (
+                <motion.span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-x-5 -inset-y-4 rounded-full"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse at center, rgba(240,190,90,0.55) 0%, rgba(214,163,71,0.22) 45%, transparent 72%)',
+                    filter: 'blur(6px)',
+                  }}
+                  animate={{ opacity: [0.35, 0.95, 0.35], scale: [0.94, 1.08, 0.94] }}
+                  transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+                />
+              )}
+
               <svg
                 viewBox="0 0 280 62"
                 className="absolute inset-0 w-full h-full drop-shadow-[0_10px_20px_rgba(77,8,33,0.34)]"
                 aria-hidden="true"
               >
+                <defs>
+                  <clipPath id="revealBtnClip">
+                    <path d="M26,8 C40,8 48,2 64,2 L216,2 C232,2 240,8 254,8 C264,8 272,18 272,26 C272,29 276,31 276,31 C276,31 272,33 272,36 C272,44 264,54 254,54 C240,54 232,60 216,60 L64,60 C48,60 40,54 26,54 C16,54 8,44 8,36 C8,33 4,31 4,31 C4,31 8,29 8,26 C8,18 16,8 26,8 Z" />
+                  </clipPath>
+                  <linearGradient id="revealBtnSheen" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stopColor="#FFF3CF" stopOpacity="0" />
+                    <stop offset="0.5" stopColor="#FFF3CF" stopOpacity="0.55" />
+                    <stop offset="1" stopColor="#FFF3CF" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
                 <path
                   d="M26,8 C40,8 48,2 64,2 L216,2 C232,2 240,8 254,8 C264,8 272,18 272,26 C272,29 276,31 276,31 C276,31 272,33 272,36 C272,44 264,54 254,54 C240,54 232,60 216,60 L64,60 C48,60 40,54 26,54 C16,54 8,44 8,36 C8,33 4,31 4,31 C4,31 8,29 8,26 C8,18 16,8 26,8 Z"
                   fill="#680425"
@@ -402,9 +541,45 @@ export function SaveTheDateReveal() {
                   strokeOpacity="0.35"
                   strokeWidth="0.9"
                 />
+                {/* Light sweeping across the cartouche like polished metal catching the sun */}
+                {!reducedMotion && (
+                  <g clipPath="url(#revealBtnClip)">
+                    <motion.rect
+                      y="-10"
+                      width="70"
+                      height="82"
+                      fill="url(#revealBtnSheen)"
+                      transform="skewX(-20)"
+                      initial={{ x: -110 }}
+                      animate={{ x: [-110, 330] }}
+                      transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 1.9, ease: 'easeInOut' }}
+                    />
+                  </g>
+                )}
               </svg>
-              <span className="relative z-10 font-serif font-semibold text-lg sm:text-xl text-[#F5D69B] group-hover:text-[#FFF0CE] tracking-wide whitespace-nowrap">
-                Reveal the Date
+
+              {/* Twinkling sparkles at the tips */}
+              {!reducedMotion &&
+                [
+                  { left: '-4%', top: '6%', delay: 0 },
+                  { left: '99%', top: '58%', delay: 0.9 },
+                  { left: '12%', top: '96%', delay: 1.6 },
+                ].map((sp, i) => (
+                  <motion.svg
+                    key={i}
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute w-3.5 h-3.5 sm:w-4 sm:h-4"
+                    style={{ left: sp.left, top: sp.top }}
+                    animate={{ scale: [0, 1, 0], opacity: [0, 1, 0], rotate: [0, 45, 90] }}
+                    transition={{ duration: 1.8, delay: sp.delay, repeat: Infinity, repeatDelay: 0.8, ease: 'easeInOut' }}
+                  >
+                    <path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z" fill="#F3CF7A" />
+                  </motion.svg>
+                ))}
+
+              <span className="relative z-10 font-serif font-bold text-lg sm:text-xl text-[#F5D69B] group-hover:text-[#FFF0CE] tracking-wide whitespace-nowrap">
+                {t('revealDate')}
               </span>
             </motion.button>
           )}
@@ -415,9 +590,9 @@ export function SaveTheDateReveal() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.75 }}
               exit={{ opacity: 0 }}
-              className="font-serif italic text-xl text-[#6A2E28]"
+              className="font-serif italic font-semibold text-xl text-[#6A2E28]"
             >
-              Revealing the auspicious date...
+              {t('revealing')}
             </motion.div>
           )}
 
@@ -427,9 +602,9 @@ export function SaveTheDateReveal() {
               initial={{ opacity: 0, y: 12, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif italic text-3xl sm:text-4xl text-[#521824] tracking-wide"
+              className="font-serif italic font-bold text-3xl sm:text-4xl text-[#521824] tracking-wide"
             >
-              Save the Date
+              {t('saveTheDate')}
             </motion.p>
           )}
         </AnimatePresence>
