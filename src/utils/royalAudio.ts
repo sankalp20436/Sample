@@ -7,30 +7,43 @@ const AUDIO_SRC = '/assets/flute-instrumental.mp3';
 class RoyalAudioEngine {
   private audio: HTMLAudioElement | null = null;
   private isPlaying = false;
+  private attemptId = 0;
 
   private ensureAudio(): HTMLAudioElement {
     if (!this.audio) {
       const el = new Audio(AUDIO_SRC);
       el.loop = true;
       el.volume = 0.5;
-      el.preload = 'metadata';
+      el.preload = 'auto';
       this.audio = el;
     }
     return this.audio;
   }
 
   public async start(): Promise<boolean> {
+    const el = this.ensureAudio();
+    if (this.isPlaying && !el.paused) {
+      return true;
+    }
+    const id = ++this.attemptId;
     try {
-      await this.ensureAudio().play();
+      await el.play();
+      if (id !== this.attemptId) {
+        el.pause();
+        return false;
+      }
       this.isPlaying = true;
     } catch {
       // Autoplay blocked or media failed to load
-      this.isPlaying = false;
+      if (id === this.attemptId) {
+        this.isPlaying = false;
+      }
     }
     return this.isPlaying;
   }
 
   public stop(): void {
+    this.attemptId++;
     this.isPlaying = false;
     this.audio?.pause();
   }

@@ -41,7 +41,7 @@ const STRINGS = {
     groomMother: 'Smt. Sangeeta Sharma',
     grandsonOf: 'Grandson of',
     groomGrandfather: 'Late Shri Shivcharan Sharma',
-    groomGrandmother: 'Late Smt. Kamla Devi Sharma',
+    groomGrandmother: 'Late KamlaBai Sharma',
     pending: '(pending)',
 
     // save the date
@@ -70,10 +70,10 @@ const STRINGS = {
 
     // compliments
     complimentsTitle: 'With Best Compliments From:',
-    compliment1: 'Shri Sankalp Varma (Brother)',
-    compliment2: 'Smt. Srishti Varma (Sister)',
-    compliment3: 'Shri Vijay & Ruchi Varma (Chacha-Chachi) & Family',
-    compliment4: 'Smt. Preetibala (Bua) & Family',
+    compliment1: 'Srishti Varma (Sister)',
+    compliment2: 'Sankalp Varma (Brother)',
+    compliment3: 'Smt. Ruchi & Shri Vijay Varma (Chacha-Chachi)',
+    compliment4: 'Vaibhav Varma (Brother)',
 
     // venues
     venues: 'Venues',
@@ -122,7 +122,7 @@ const STRINGS = {
     groomMother: 'श्रीमती संगीता शर्मा',
     grandsonOf: 'सुपौत्र',
     groomGrandfather: 'स्व. श्री शिवचरण शर्मा',
-    groomGrandmother: 'स्व. श्रीमती कमला देवी शर्मा',
+    groomGrandmother: 'स्व. कमलाबाई शर्मा',
     pending: '(लंबित)',
 
     dateLabel: 'दिनांक',
@@ -146,10 +146,10 @@ const STRINGS = {
     viewVenueMap: 'स्थल का मानचित्र देखें:',
 
     complimentsTitle: 'शुभकामनाओं सहित:',
-    compliment1: 'श्री संकल्प वर्मा (भाई)',
-    compliment2: 'श्रीमती सृष्टि वर्मा (बहन)',
-    compliment3: 'श्री विजय एवं रुचि वर्मा (चाचा-चाची) एवं परिवार',
-    compliment4: 'श्रीमती प्रीतिबाला (बुआ) एवं परिवार',
+    compliment1: 'सृष्टि वर्मा (बहन)',
+    compliment2: 'संकल्प वर्मा (भाई)',
+    compliment3: 'श्रीमती रुचि एवं श्री विजय वर्मा (चाचा-चाची)',
+    compliment4: 'वैभव वर्मा (भाई)',
 
     venues: 'कार्यक्रम स्थल',
     viewMap: 'मानचित्र देखें',
@@ -176,7 +176,7 @@ const CEREMONY_HI: Record<string, Partial<Pick<CeremonyItem, 'title' | 'venue' |
     city: 'वाराणसी',
     date: 'मंगलवार, 26 जनवरी 2027',
     time: 'प्रातः 11:00 बजे',
-    addressNote: 'सुरभि नगर कॉलोनी, कंदवा, वाराणसी, उत्तर प्रदेश',
+    addressNote: 'सुरभि नगर कॉलोनी, अवलेशपुर, कंदवा, वाराणसी, उत्तर प्रदेश 221106',
   },
   'mehendi-sangeet': {
     title: 'मेहंदी एवं संगीत',
@@ -184,7 +184,7 @@ const CEREMONY_HI: Record<string, Partial<Pick<CeremonyItem, 'title' | 'venue' |
     city: 'वाराणसी',
     date: 'मंगलवार, 26 जनवरी 2027',
     time: 'सायं 7:00 बजे',
-    addressNote: 'सुरभि नगर कॉलोनी, कंदवा, वाराणसी, उत्तर प्रदेश',
+    addressNote: 'सुरभि नगर कॉलोनी, अवलेशपुर, कंदवा, वाराणसी, उत्तर प्रदेश 221106',
   },
   vivaah: {
     title: 'विवाह',
@@ -192,7 +192,7 @@ const CEREMONY_HI: Record<string, Partial<Pick<CeremonyItem, 'title' | 'venue' |
     city: 'वाराणसी',
     date: 'बुधवार, 27 जनवरी 2027',
     time: 'रात्रि 8:00 बजे',
-    addressNote: 'सुरभि नगर कॉलोनी, अमरा गाँव, अवलेशपुर, कंदवा, वाराणसी, उत्तर प्रदेश 221106',
+    addressNote: 'सुरभि नगर कॉलोनी, अवलेशपुर, कंदवा, वाराणसी, उत्तर प्रदेश 221106',
   },
   vidaai: {
     title: 'विदाई',
@@ -200,7 +200,7 @@ const CEREMONY_HI: Record<string, Partial<Pick<CeremonyItem, 'title' | 'venue' |
     city: 'वाराणसी',
     date: 'शुक्रवार, 29 जनवरी 2027',
     time: 'प्रातः 9:00 बजे',
-    addressNote: 'सुरभि नगर कॉलोनी, कंदवा, वाराणसी, उत्तर प्रदेश',
+    addressNote: 'सुरभि नगर कॉलोनी, अवलेशपुर, कंदवा, वाराणसी, उत्तर प्रदेश 221106',
   },
 };
 

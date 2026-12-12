@@ -60,7 +60,7 @@ export const CEREMONIES: CeremonyItem[] = [
     time: '11:00 AM',
     image: ASSETS.ceremonyHaldi,
     coordinates: { lat: 25.260415, lng: 82.956115 },
-    addressNote: 'Surbhi Nagar Colony, Kandwa, Varanasi, Uttar Pradesh',
+    addressNote: 'Surabhi Nagar Colony, Awaleshpur, Kandwa, Varanasi, Uttar Pradesh 221106',
   },
   {
     id: 'mehendi-sangeet',
@@ -71,7 +71,7 @@ export const CEREMONIES: CeremonyItem[] = [
     time: '7:00 PM',
     image: ASSETS.ceremonyMehendi,
     coordinates: { lat: 25.260415, lng: 82.956115 },
-    addressNote: 'Surbhi Nagar Colony, Kandwa, Varanasi, Uttar Pradesh',
+    addressNote: 'Surabhi Nagar Colony, Awaleshpur, Kandwa, Varanasi, Uttar Pradesh 221106',
   },
   {
     id: 'vivaah',
@@ -82,7 +82,7 @@ export const CEREMONIES: CeremonyItem[] = [
     time: '8:00 PM',
     image: ASSETS.ceremonyVivaah,
     coordinates: { lat: 25.2589305, lng: 82.9565292 },
-    addressNote: 'Surabhi Nagar Colony, Amara Village, Awaleshpur, Kandwa, Varanasi, Uttar Pradesh 221106',
+    addressNote: 'Surabhi Nagar Colony, Awaleshpur, Kandwa, Varanasi, Uttar Pradesh 221106',
   },
   {
     id: 'vidaai',
@@ -93,7 +93,7 @@ export const CEREMONIES: CeremonyItem[] = [
     time: '9:00 AM',
     image: ASSETS.ceremonySangeet, // placeholder until a Vidaai picture is ready
     coordinates: { lat: 25.260415, lng: 82.956115 },
-    addressNote: 'Surbhi Nagar Colony, Kandwa, Varanasi, Uttar Pradesh',
+    addressNote: 'Surabhi Nagar Colony, Awaleshpur, Kandwa, Varanasi, Uttar Pradesh 221106',
   },
 ];
 

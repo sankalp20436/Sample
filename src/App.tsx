@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { CurtainEntry } from './components/CurtainEntry';
 import { HeroMandap } from './components/HeroMandap';
@@ -19,6 +19,8 @@ export default function App() {
   const [curtainDismissed, setCurtainDismissed] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [activeVenue, setActiveVenue] = useState<CeremonyItem | null>(null);
+  const userMutedRef = useRef(false);
+  const audioButtonRef = useRef<HTMLButtonElement | null>(null);
   const { t, lang } = useLang();
 
   // Lock page scrolling until the royal curtains open
@@ -34,9 +36,61 @@ export default function App() {
     };
   }, [curtainDismissed]);
 
-  // Music is muted by default: it only plays when the visitor taps the speaker button
+  // Enable sound by default on start, with first-gesture fallback when browser autoplay is blocked
+  useEffect(() => {
+    let active = true;
+
+    const cleanupListeners = () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction, true);
+      window.removeEventListener('touchstart', handleFirstInteraction, true);
+      window.removeEventListener('click', handleFirstInteraction, true);
+      window.removeEventListener('keydown', handleFirstInteraction, true);
+    };
+
+    const handleFirstInteraction = (event: Event) => {
+      if (userMutedRef.current) {
+        cleanupListeners();
+        return;
+      }
+      if (audioButtonRef.current && event.target instanceof Node && audioButtonRef.current.contains(event.target)) {
+        return;
+      }
+      void royalAudio.start().then((started) => {
+        if (!active) return;
+        if (started && !userMutedRef.current) {
+          setIsAudioPlaying(true);
+          cleanupListeners();
+        }
+      });
+    };
+
+    void royalAudio.start().then((started) => {
+      if (!active) return;
+      if (started && !userMutedRef.current) {
+        setIsAudioPlaying(true);
+      } else if (!userMutedRef.current) {
+        window.addEventListener('pointerdown', handleFirstInteraction, true);
+        window.addEventListener('touchstart', handleFirstInteraction, true);
+        window.addEventListener('click', handleFirstInteraction, true);
+        window.addEventListener('keydown', handleFirstInteraction, true);
+      }
+    });
+
+    return () => {
+      active = false;
+      cleanupListeners();
+    };
+  }, []);
+
   const handleOpenStart = () => {
     setCurtainStartedOpening(true);
+    if (!userMutedRef.current && !royalAudio.getPlaying()) {
+      void royalAudio.start().then((playing) => {
+        if (!userMutedRef.current) {
+          setIsAudioPlaying(playing);
+        }
+      });
+    }
   };
 
   const handleOpenComplete = () => {
@@ -44,7 +98,14 @@ export default function App() {
   };
 
   const handleToggleAudio = () => {
-    void royalAudio.toggle().then(setIsAudioPlaying);
+    if (royalAudio.getPlaying()) {
+      userMutedRef.current = true;
+      royalAudio.stop();
+      setIsAudioPlaying(false);
+    } else {
+      userMutedRef.current = false;
+      void royalAudio.start().then(setIsAudioPlaying);
+    }
   };
 
   return (
@@ -57,6 +118,7 @@ export default function App() {
 
       {/* Fixed Top-Right Audio Toggle (present across cover & invitation) */}
       <button
+        ref={audioButtonRef}
         type="button"
         onClick={handleToggleAudio}
         aria-label={isAudioPlaying ? t('muteMusic') : t('playMusic')}
@@ -81,20 +143,20 @@ export default function App() {
             </h2>
             <p className="font-serif italic text-base sm:text-lg text-[#F5DEC2]/90 mb-1">{t('daughterOf')}</p>
             <p className="font-serif text-[20px] sm:text-[23px] leading-snug text-[#FFF3E2]">
-              {t('brideFather')}
+              {t('brideMother')}
             </p>
             <p className="font-serif italic text-base sm:text-lg text-[#F5DEC2]/90 my-0.5">{lang === 'hi' ? 'एवं' : '&'}</p>
             <p className="font-serif text-[20px] sm:text-[23px] leading-snug text-[#FFF3E2] mb-5">
-              {t('brideMother')}
+              {t('brideFather')}
             </p>
 
             <p className="font-serif italic text-base sm:text-lg text-[#F5DEC2]/90 mb-1">{t('granddaughterOf')}</p>
             <p className="font-serif text-[19px] sm:text-[22px] leading-snug text-[#FFF3E2]">
-              {t('brideGrandfather')}
+              {t('brideGrandmother')}
             </p>
             <p className="font-serif italic text-base sm:text-lg text-[#F5DEC2]/90 my-0.5">{lang === 'hi' ? 'एवं' : '&'}</p>
             <p className="font-serif text-[19px] sm:text-[22px] leading-snug text-[#FFF3E2]">
-              {t('brideGrandmother')}
+              {t('brideGrandfather')}
             </p>
           </RoyalVelvetScroll>
 
@@ -106,22 +168,20 @@ export default function App() {
             </h2>
             <p className="font-serif italic text-base sm:text-lg text-[#F5DEC2]/90 mb-1">{t('sonOf')}</p>
             <p className="font-serif text-[20px] sm:text-[23px] leading-snug text-[#FFF3E2]">
-              {t('groomFather')}
+              {t('groomMother')}
             </p>
             <p className="font-serif italic text-base sm:text-lg text-[#F5DEC2]/90 my-0.5">{lang === 'hi' ? 'एवं' : '&'}</p>
             <p className="font-serif text-[20px] sm:text-[23px] leading-snug text-[#FFF3E2] mb-5">
-              {t('groomMother')}
+              {t('groomFather')}
             </p>
 
             <p className="font-serif italic text-base sm:text-lg text-[#F5DEC2]/90 mb-1">{t('grandsonOf')}</p>
             <p className="font-serif text-[19px] sm:text-[22px] leading-snug text-[#FFF3E2]">
-              {t('groomGrandfather')}
+              {t('groomGrandmother')}
             </p>
             <p className="font-serif italic text-base sm:text-lg text-[#F5DEC2]/90 my-0.5">{lang === 'hi' ? 'एवं' : '&'}</p>
             <p className="font-serif text-[19px] sm:text-[22px] leading-snug text-[#FFF3E2]">
-              {t('groomGrandmother')}{' '}
-              {/* TODO: name not confirmed yet; remove this note once it is */}
-              <span className="font-serif italic text-sm sm:text-base text-[#F3CF7A]">{t('pending')}</span>
+              {t('groomGrandfather')}
             </p>
           </RoyalVelvetScroll>
 
