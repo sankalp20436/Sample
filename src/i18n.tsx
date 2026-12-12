@@ -73,8 +73,8 @@ const STRINGS = {
     compliment1: 'Srishti Varma (Sister)',
     compliment2: 'Sankalp Varma (Brother)',
     compliment3: 'Smt. Ruchi & Shri Vijay Varma (Chacha-Chachi)',
-    compliment4: 'Vaibhav Varma (Brother)',
-    compliment5: 'Bhumika Varma (Sister)',
+    compliment4: 'Bhumika Varma (Sister)',
+    compliment5: 'Vaibhav Varma (Brother)',
 
     // venues
     venues: 'Venues',
@@ -150,8 +150,8 @@ const STRINGS = {
     compliment1: 'सृष्टि वर्मा (बहन)',
     compliment2: 'संकल्प वर्मा (भाई)',
     compliment3: 'श्रीमती रुचि एवं श्री विजय वर्मा (चाचा-चाची)',
-    compliment4: 'वैभव वर्मा (भाई)',
-    compliment5: 'भूमिका वर्मा (बहन)',
+    compliment4: 'भूमिका वर्मा (बहन)',
+    compliment5: 'वैभव वर्मा (भाई)',
 
     venues: 'कार्यक्रम स्थल',
     viewMap: 'मानचित्र देखें',
