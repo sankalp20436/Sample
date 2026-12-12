@@ -213,6 +213,7 @@ export default function App() {
               <p>{t('compliment2')}</p>
               <p>{t('compliment3')}</p>
               <p>{t('compliment4')}</p>
+              <p>{t('compliment5')}</p>
             </div>
           </RoyalVelvetScroll>
         </section>

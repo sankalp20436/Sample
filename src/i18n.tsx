@@ -41,7 +41,7 @@ const STRINGS = {
     groomMother: 'Smt. Sangeeta Sharma',
     grandsonOf: 'Grandson of',
     groomGrandfather: 'Late Shri Shivcharan Sharma',
-    groomGrandmother: 'Late KamlaBai Sharma',
+    groomGrandmother: 'Late Smt. KamlaBai Sharma',
     pending: '(pending)',
 
     // save the date
@@ -74,6 +74,7 @@ const STRINGS = {
     compliment2: 'Sankalp Varma (Brother)',
     compliment3: 'Smt. Ruchi & Shri Vijay Varma (Chacha-Chachi)',
     compliment4: 'Vaibhav Varma (Brother)',
+    compliment5: 'Bhumika Varma (Sister)',
 
     // venues
     venues: 'Venues',
@@ -122,7 +123,7 @@ const STRINGS = {
     groomMother: 'श्रीमती संगीता शर्मा',
     grandsonOf: 'सुपौत्र',
     groomGrandfather: 'स्व. श्री शिवचरण शर्मा',
-    groomGrandmother: 'स्व. कमलाबाई शर्मा',
+    groomGrandmother: 'स्व. श्रीमती कमलाबाई शर्मा',
     pending: '(लंबित)',
 
     dateLabel: 'दिनांक',
@@ -150,6 +151,7 @@ const STRINGS = {
     compliment2: 'संकल्प वर्मा (भाई)',
     compliment3: 'श्रीमती रुचि एवं श्री विजय वर्मा (चाचा-चाची)',
     compliment4: 'वैभव वर्मा (भाई)',
+    compliment5: 'भूमिका वर्मा (बहन)',
 
     venues: 'कार्यक्रम स्थल',
     viewMap: 'मानचित्र देखें',
