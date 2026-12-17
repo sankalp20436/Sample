@@ -102,8 +102,9 @@ export interface StoryFrameItem {
   type: 'photo' | 'quote';
   orientation: 'portrait' | 'landscape';
   tiltDeg: number;
-  tag?: string;
   quote?: string;
+  image?: string;
+  imagePosition?: string;
   swayDelay: number;
 }
 
@@ -113,15 +114,17 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     type: 'photo',
     orientation: 'portrait',
     tiltDeg: -1.8,
-    tag: '#howitstarted',
+    image: '/assets/aistudio/IMG_8981_73e254e9.JPEG',
+    imagePosition: '50% 62%',
     swayDelay: 0,
   },
   {
     id: 'frame-2',
     type: 'photo',
-    orientation: 'landscape',
+    orientation: 'portrait',
     tiltDeg: 1.6,
-    tag: '#adventures',
+    image: '/assets/aistudio/IMG_8982_1abab455.JPEG',
+    imagePosition: '50% 72%',
     swayDelay: 0.7,
   },
   {
@@ -137,15 +140,17 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     type: 'photo',
     orientation: 'portrait',
     tiltDeg: 2.1,
-    tag: '#thelittlethings',
+    image: '/assets/aistudio/IMG_8984_4fa68fb8.JPEG',
+    imagePosition: '50% 68%',
     swayDelay: 0.4,
   },
   {
     id: 'frame-5',
     type: 'photo',
-    orientation: 'landscape',
+    orientation: 'portrait',
     tiltDeg: -1.5,
-    tag: '#everyday',
+    image: '/assets/aistudio/IMG_9883_78e8ab13.JPEG',
+    imagePosition: '50% 65%',
     swayDelay: 1.1,
   },
   {
@@ -161,7 +166,8 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     type: 'photo',
     orientation: 'portrait',
     tiltDeg: -1.4,
-    tag: '#foreverbegins',
+    image: '/assets/aistudio/IMG_8998_39972fb6.JPEG',
+    imagePosition: '50% 62%',
     swayDelay: 0.5,
   },
   {
@@ -169,7 +175,8 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     type: 'photo',
     orientation: 'landscape',
     tiltDeg: 1.9,
-    tag: '#usforever',
+    image: '/assets/aistudio/IMG_8994_aeddc427.JPEG',
+    imagePosition: '50% 65%',
     swayDelay: 1.3,
   },
 ];

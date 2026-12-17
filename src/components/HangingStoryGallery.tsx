@@ -110,57 +110,68 @@ function HangingFrameCard({
         {/* Inner Gold Bevel Line + Warm Mat */}
         <div className="border border-[#DFB975]/75 bg-[#EBD7BD] p-3 sm:p-4">
           {item.type === 'photo' ? (
-            <div
-              onClick={() => inputRef.current?.click()}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  inputRef.current?.click();
-                }
-              }}
-              role="button"
-              tabIndex={0}
-              title={t('addPhotoHint')}
-              className={`group relative cursor-pointer bg-[#DFC8AA] border border-[#C6AB89] shadow-[inset_0_2px_8px_rgba(74,20,36,0.12)] flex flex-col items-center justify-between overflow-hidden transition-colors hover:border-[#6D1230] ${
-                isLandscape
-                  ? 'w-[280px] h-[200px] sm:w-[345px] sm:h-[245px]'
-                  : 'w-[215px] h-[280px] sm:w-[255px] sm:h-[330px]'
-              }`}
-            >
-              <input
-                ref={inputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-
-              {customPhoto ? (
+            item.image ? (
+              <div
+                className={`relative bg-[#DFC8AA] border border-[#C6AB89] shadow-[inset_0_2px_8px_rgba(74,20,36,0.12)] overflow-hidden ${
+                  isLandscape
+                    ? 'w-[280px] h-[200px] sm:w-[345px] sm:h-[245px]'
+                    : 'w-[215px] h-[280px] sm:w-[255px] sm:h-[330px]'
+                }`}
+              >
                 <img
-                  src={customPhoto}
-                  alt={item.tag || t('coupleMemory')}
+                  src={item.image}
+                  alt={t('coupleMemory')}
                   draggable={false}
-                  className="w-full h-full object-cover"
+                  style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
+                  className="w-full h-full object-cover select-none pointer-events-none"
                 />
-              ) : (
-                <div className="flex-1 flex flex-col items-center justify-center px-4 text-center">
-                  <span className="font-serif italic text-base sm:text-lg text-[#6C4B3B]/80">
-                    {t('yourPhotoHere')}
-                  </span>
-                  <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-[#6D1230]/65 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <ImagePlus className="w-3.5 h-3.5" />
-                    {t('addPhoto')}
-                  </span>
-                </div>
-              )}
-
-              {/* Bottom Mat Hashtag Caption */}
-              <div className="w-full bg-[#EBD7BD] py-1.5 px-3 text-center border-t border-[#C6AB89]/60">
-                <span className="font-serif italic text-base sm:text-lg text-[#4B1A26] tracking-wide">
-                  {item.tag}
-                </span>
               </div>
-            </div>
+            ) : (
+              <div
+                onClick={() => inputRef.current?.click()}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    inputRef.current?.click();
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                title={t('addPhotoHint')}
+                className={`group relative cursor-pointer bg-[#DFC8AA] border border-[#C6AB89] shadow-[inset_0_2px_8px_rgba(74,20,36,0.12)] flex flex-col items-center justify-center overflow-hidden transition-colors hover:border-[#6D1230] ${
+                  isLandscape
+                    ? 'w-[280px] h-[200px] sm:w-[345px] sm:h-[245px]'
+                    : 'w-[215px] h-[280px] sm:w-[255px] sm:h-[330px]'
+                }`}
+              >
+                <input
+                  ref={inputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+
+                {customPhoto ? (
+                  <img
+                    src={customPhoto}
+                    alt={t('coupleMemory')}
+                    draggable={false}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="flex-1 flex flex-col items-center justify-center px-4 text-center">
+                    <span className="font-serif italic text-base sm:text-lg text-[#6C4B3B]/80">
+                      {t('yourPhotoHere')}
+                    </span>
+                    <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-[#6D1230]/65 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <ImagePlus className="w-3.5 h-3.5" />
+                      {t('addPhoto')}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )
           ) : (
             /* Quote Card Frame */
             <div
@@ -191,6 +202,8 @@ export function HangingStoryGallery() {
   const { t } = useLang();
 
   const handleUploadPhoto = (id: string, url: string) => {
+    const target = STORY_FRAMES.find((frame) => frame.id === id);
+    if (target?.image) return;
     setPhotos((prev) => ({ ...prev, [id]: url }));
   };
 
