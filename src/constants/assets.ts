@@ -121,10 +121,10 @@ export const STORY_FRAMES: StoryFrameItem[] = [
   {
     id: 'frame-2',
     type: 'photo',
-    orientation: 'portrait',
+    orientation: 'landscape',
     tiltDeg: 1.6,
-    image: '/assets/aistudio/IMG_8982_1abab455.JPEG',
-    imagePosition: '50% 72%',
+    image: '/assets/aistudio/IMG_8991_15ca8e87.JPEG',
+    imagePosition: '50% 65%',
     swayDelay: 0.7,
   },
   {

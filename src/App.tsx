@@ -12,16 +12,29 @@ import { VenueMapModal } from './components/VenueMapModal';
 import { ParchmentFloralBorder } from './components/RoyalOrnaments';
 import type { CeremonyItem } from './constants/assets';
 import { royalAudio } from './utils/royalAudio';
+import { preloadAllImages } from './utils/preloadImages';
 import { LanguageSelector, useLang } from './i18n';
 
 export default function App() {
   const [curtainStartedOpening, setCurtainStartedOpening] = useState(false);
   const [curtainDismissed, setCurtainDismissed] = useState(false);
+  const [imagesReady, setImagesReady] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [activeVenue, setActiveVenue] = useState<CeremonyItem | null>(null);
   const userMutedRef = useRef(false);
   const audioButtonRef = useRef<HTMLButtonElement | null>(null);
   const { t, lang } = useLang();
+
+  // Preload and decode all gallery & invitation images before opening the card
+  useEffect(() => {
+    let active = true;
+    void preloadAllImages().then(() => {
+      if (active) setImagesReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Lock page scrolling until the royal curtains open
   useEffect(() => {
@@ -129,7 +142,11 @@ export default function App() {
       </button>
 
       {/* 1. Royal Curtain Entry Screen */}
-      <CurtainEntry onOpenStart={handleOpenStart} onOpenComplete={handleOpenComplete} />
+      <CurtainEntry
+        imagesReady={imagesReady}
+        onOpenStart={handleOpenStart}
+        onOpenComplete={handleOpenComplete}
+      />
 
       <main>
         {/* 2. Twilight Palace Mandap Hero */}

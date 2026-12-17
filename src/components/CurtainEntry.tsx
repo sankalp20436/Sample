@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ASSETS } from '../constants/assets';
 import { useLang } from '../i18n';
 import { RoyalElephantCutout } from './RoyalOrnaments';
 
 interface CurtainEntryProps {
+  imagesReady: boolean;
   onOpenStart: () => void;
   onOpenComplete: () => void;
 }
@@ -69,13 +71,13 @@ function CurtainFolds({ inner, opening }: { inner: 'left' | 'right'; opening: bo
 
 const DEVANAGARI_FONT = "'Noto Serif Devanagari', 'Cormorant Garamond', serif";
 
-export function CurtainEntry({ onOpenStart, onOpenComplete }: CurtainEntryProps) {
+export function CurtainEntry({ imagesReady, onOpenStart, onOpenComplete }: CurtainEntryProps) {
   const [opening, setOpening] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const { t } = useLang();
 
   const handleTapToOpen = () => {
-    if (opening) return;
+    if (opening || !imagesReady) return;
     setOpening(true);
     onOpenStart();
     window.setTimeout(() => {
@@ -233,9 +235,16 @@ export function CurtainEntry({ onOpenStart, onOpenComplete }: CurtainEntryProps)
               <button
                 type="button"
                 onClick={handleTapToOpen}
-                className="cursor-pointer bg-[#6D1230] hover:bg-[#570C25] text-[#F9EAD6] font-sans text-sm font-medium tracking-wide px-7 py-2.5 rounded-full shadow-[0_6px_18px_rgba(77,8,33,0.35)] transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D1230] whitespace-nowrap shrink-0"
+                disabled={!imagesReady}
+                aria-busy={!imagesReady}
+                className={`inline-flex items-center justify-center gap-2 bg-[#6D1230] text-[#F9EAD6] font-sans text-sm font-medium tracking-wide px-7 py-2.5 rounded-full shadow-[0_6px_18px_rgba(77,8,33,0.35)] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D1230] whitespace-nowrap shrink-0 ${
+                  imagesReady
+                    ? 'cursor-pointer hover:bg-[#570C25] hover:scale-[1.03] active:scale-[0.97]'
+                    : 'cursor-wait opacity-85'
+                }`}
               >
-                {t('tapToOpen')}
+                {!imagesReady && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
+                <span>{imagesReady ? t('tapToOpen') : t('loadingCard')}</span>
               </button>
             </div>
           </motion.div>

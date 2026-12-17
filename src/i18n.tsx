@@ -17,6 +17,7 @@ const STRINGS = {
     inviteLine3: 'occasion of the marriage',
     inviteLine4: 'of...',
     tapToOpen: 'Tap to open',
+    loadingCard: 'Loading...',
     coverLabel: 'Royal Wedding Invitation Cover',
 
     // couple
@@ -102,6 +103,7 @@ const STRINGS = {
     inviteLine3: 'हमें अनुगृहीत करने हेतु',
     inviteLine4: 'आप सादर आमंत्रित हैं...',
     tapToOpen: 'खोलने के लिए टैप करें',
+    loadingCard: 'लोड हो रहा है...',
     coverLabel: 'शाही विवाह निमंत्रण',
 
     brideFirst: 'आकृति',

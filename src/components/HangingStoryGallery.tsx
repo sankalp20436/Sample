@@ -105,7 +105,7 @@ function HangingFrameCard({
 
       {/* Swaying Picture Frame */}
       <div
-        className="relative bg-[#6D0F2B] p-2.5 sm:p-3 rounded-[2px] shadow-[0_20px_38px_rgba(45,8,20,0.3)] border border-[#420616]"
+        className="relative bg-[#6D0F2B] p-2.5 sm:p-3 rounded-[2px] shadow-[0_20px_38px_rgba(45,8,20,0.3)] border border-[#420616] [backface-visibility:hidden]"
       >
         {/* Inner Gold Bevel Line + Warm Mat */}
         <div className="border border-[#DFB975]/75 bg-[#EBD7BD] p-3 sm:p-4">
@@ -122,6 +122,7 @@ function HangingFrameCard({
                   src={item.image}
                   alt={t('coupleMemory')}
                   draggable={false}
+                  decoding="sync"
                   style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
                   className="w-full h-full object-cover select-none pointer-events-none"
                 />
