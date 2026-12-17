@@ -104,7 +104,8 @@ export interface StoryFrameItem {
   tiltDeg: number;
   quote?: string;
   image?: string;
-  imagePosition?: string;
+  imageScale?: number;
+  imageOrigin?: string;
   swayDelay: number;
 }
 
@@ -115,7 +116,8 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     orientation: 'portrait',
     tiltDeg: -1.8,
     image: '/assets/aistudio/IMG_8981_73e254e9.JPEG',
-    imagePosition: '50% 62%',
+    imageScale: 1.55,
+    imageOrigin: '52% 66%',
     swayDelay: 0,
   },
   {
@@ -124,7 +126,8 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     orientation: 'landscape',
     tiltDeg: 1.6,
     image: '/assets/aistudio/IMG_8991_15ca8e87.JPEG',
-    imagePosition: '50% 65%',
+    imageScale: 1.55,
+    imageOrigin: '51% 86%',
     swayDelay: 0.7,
   },
   {
@@ -133,7 +136,8 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     orientation: 'portrait',
     tiltDeg: -2.2,
     image: '/assets/aistudio/IMG_8995_9756b9b2.JPEG',
-    imagePosition: '50% 65%',
+    imageScale: 1.85,
+    imageOrigin: '56% 76%',
     swayDelay: 1.4,
   },
   {
@@ -142,7 +146,8 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     orientation: 'portrait',
     tiltDeg: 2.1,
     image: '/assets/aistudio/IMG_8984_4fa68fb8.JPEG',
-    imagePosition: '50% 68%',
+    imageScale: 1.65,
+    imageOrigin: '55% 78%',
     swayDelay: 0.4,
   },
   {
@@ -151,7 +156,8 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     orientation: 'portrait',
     tiltDeg: -1.5,
     image: '/assets/aistudio/IMG_9883_78e8ab13.JPEG',
-    imagePosition: '50% 65%',
+    imageScale: 1.25,
+    imageOrigin: '51% 74%',
     swayDelay: 1.1,
   },
   {
@@ -160,7 +166,8 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     orientation: 'portrait',
     tiltDeg: -1.4,
     image: '/assets/aistudio/IMG_8998_39972fb6.JPEG',
-    imagePosition: '50% 62%',
+    imageScale: 1.35,
+    imageOrigin: '60% 78%',
     swayDelay: 0.5,
   },
   {
@@ -169,7 +176,8 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     orientation: 'landscape',
     tiltDeg: 1.9,
     image: '/assets/aistudio/IMG_8994_aeddc427.JPEG',
-    imagePosition: '50% 65%',
+    imageScale: 1.8,
+    imageOrigin: '67% 84%',
     swayDelay: 1.3,
   },
 ];

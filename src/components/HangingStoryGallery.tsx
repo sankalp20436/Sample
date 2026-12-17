@@ -122,7 +122,14 @@ function HangingFrameCard({
                   alt={t('coupleMemory')}
                   draggable={false}
                   decoding="sync"
-                  style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
+                  style={
+                    item.imageScale
+                      ? {
+                          transform: `scale(${item.imageScale})`,
+                          transformOrigin: item.imageOrigin || '50% 50%',
+                        }
+                      : undefined
+                  }
                   className="w-full h-full object-cover select-none pointer-events-none"
                 />
               </div>
