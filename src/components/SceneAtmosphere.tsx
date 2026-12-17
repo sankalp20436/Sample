@@ -98,9 +98,10 @@ export function PondWaterRipples({
 
     let rafId = 0;
     let tick = 0;
+    let isVisible = true;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = canvas.offsetWidth;
       const h = canvas.offsetHeight;
       if (w > 0 && h > 0) {
@@ -114,6 +115,10 @@ export function PondWaterRipples({
     window.addEventListener('resize', resize);
 
     const draw = () => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
       const w = canvas.offsetWidth;
       const h = canvas.offsetHeight;
       if (w === 0 || h === 0) {
@@ -178,9 +183,21 @@ export function PondWaterRipples({
       rafId = requestAnimationFrame(draw);
     };
 
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !rafId) {
+          rafId = requestAnimationFrame(draw);
+        }
+      },
+      { threshold: 0.01 },
+    );
+    observer.observe(canvas);
+
     rafId = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(rafId);
+      observer.disconnect();
       window.removeEventListener('resize', resize);
     };
   }, [rippleCenters]);

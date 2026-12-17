@@ -43,14 +43,16 @@ function PartyPopperConfetti({ active }: { active: boolean }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const width = canvas.offsetWidth;
     const height = canvas.offsetHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.scale(dpr, dpr);
+    if (!width || !height) return;
 
-    const unit = Math.min(1.25, Math.max(0.7, width / 900)); // petal scale for the screen size
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const unit = Math.min(1.25, Math.max(0.7, width / 900));
 
     type Kind = 'rose' | 'marigold' | 'jasmine' | 'deepRose' | 'head';
     const PALETTE: Record<Exclude<Kind, 'head'>, [string, string]> = {
@@ -60,6 +62,124 @@ function PartyPopperConfetti({ active }: { active: boolean }) {
       jasmine: ['#FFFFFA', '#EADFC2'],
     };
 
+    // Pre-render each petal type (front and darker back, with soft shadow baked in)
+    // once onto tiny offscreen canvases so the 60fps loop only calls drawImage().
+    const SPRITE_RES = Math.round(72 * dpr);
+    const PAD = 10 * dpr;
+
+    const drawPetalOn = (
+      sctx: CanvasRenderingContext2D,
+      c1: string,
+      c2: string,
+      L: number,
+      Wd: number,
+      notch: boolean,
+      shade: number,
+    ) => {
+      const trace = () => {
+        sctx.beginPath();
+        sctx.moveTo(0, -L / 2);
+        if (notch) {
+          sctx.quadraticCurveTo(Wd * 0.18, -L * 0.5 + L * 0.09, Wd * 0.34, -L * 0.46);
+          sctx.bezierCurveTo(Wd * 0.95, -L * 0.3, Wd * 0.8, L * 0.3, 0, L / 2);
+          sctx.bezierCurveTo(-Wd * 0.8, L * 0.3, -Wd * 0.95, -L * 0.3, -Wd * 0.34, -L * 0.46);
+          sctx.quadraticCurveTo(-Wd * 0.18, -L * 0.5 + L * 0.09, 0, -L / 2);
+        } else {
+          sctx.bezierCurveTo(Wd * 0.95, -L * 0.28, Wd * 0.7, L * 0.34, 0, L / 2);
+          sctx.bezierCurveTo(-Wd * 0.7, L * 0.34, -Wd * 0.95, -L * 0.28, 0, -L / 2);
+        }
+        sctx.closePath();
+      };
+
+      const g = sctx.createLinearGradient(0, -L / 2, 0, L / 2);
+      g.addColorStop(0, c1);
+      g.addColorStop(1, c2);
+      trace();
+      sctx.fillStyle = g;
+      sctx.fill();
+
+      sctx.shadowColor = 'transparent';
+      sctx.strokeStyle = 'rgba(90,20,40,0.16)';
+      sctx.lineWidth = 0.8 * dpr;
+      sctx.beginPath();
+      sctx.moveTo(0, -L * 0.34);
+      sctx.lineTo(0, L * 0.4);
+      sctx.stroke();
+
+      sctx.strokeStyle = 'rgba(120,40,60,0.12)';
+      sctx.lineWidth = 0.7 * dpr;
+      trace();
+      sctx.stroke();
+
+      if (shade > 0) {
+        sctx.fillStyle = `rgba(60,10,25,${shade})`;
+        trace();
+        sctx.fill();
+      }
+    };
+
+    const makeSprite = (kind: Kind, back: boolean): HTMLCanvasElement => {
+      const off = document.createElement('canvas');
+      off.width = SPRITE_RES;
+      off.height = SPRITE_RES;
+      const sctx = off.getContext('2d');
+      if (!sctx) return off;
+
+      const cx = SPRITE_RES / 2;
+      const cy = SPRITE_RES / 2;
+      const baseSize = SPRITE_RES - PAD * 2;
+      const shade = back ? 0.2 : 0;
+
+      sctx.save();
+      sctx.translate(cx, cy);
+      sctx.shadowColor = 'rgba(60,20,20,0.22)';
+      sctx.shadowBlur = 4 * dpr;
+      sctx.shadowOffsetY = 2 * dpr;
+
+      if (kind === 'head') {
+        for (let ring = 0; ring < 2; ring++) {
+          const n = ring === 0 ? 13 : 9;
+          for (let i = 0; i < n; i++) {
+            sctx.save();
+            sctx.rotate((i / n) * Math.PI * 2 + ring * 0.25);
+            sctx.translate(0, -baseSize * (ring === 0 ? 0.28 : 0.17));
+            drawPetalOn(
+              sctx,
+              ring === 0 ? '#FFC24A' : '#FFD369',
+              ring === 0 ? '#E8760A' : '#F09A1C',
+              baseSize * (ring === 0 ? 0.62 : 0.46),
+              baseSize * 0.2,
+              false,
+              shade,
+            );
+            sctx.restore();
+          }
+        }
+        sctx.shadowColor = 'transparent';
+        sctx.fillStyle = '#B85A06';
+        sctx.beginPath();
+        sctx.arc(0, 0, baseSize * 0.1, 0, Math.PI * 2);
+        sctx.fill();
+      } else {
+        const [c1, c2] = PALETTE[kind];
+        const rosey = kind === 'rose' || kind === 'deepRose';
+        const wFactor = rosey ? 0.78 : kind === 'jasmine' ? 0.5 : 0.46;
+        drawPetalOn(sctx, c1, c2, baseSize, baseSize * wFactor, rosey, shade);
+      }
+      sctx.restore();
+      return off;
+    };
+
+    const sprites: Record<Kind, { front: HTMLCanvasElement; back: HTMLCanvasElement }> = {
+      rose: { front: makeSprite('rose', false), back: makeSprite('rose', true) },
+      deepRose: { front: makeSprite('deepRose', false), back: makeSprite('deepRose', true) },
+      marigold: { front: makeSprite('marigold', false), back: makeSprite('marigold', true) },
+      jasmine: { front: makeSprite('jasmine', false), back: makeSprite('jasmine', true) },
+      head: { front: makeSprite('head', false), back: makeSprite('head', true) },
+    };
+
+    const SPRITE_SCALE = SPRITE_RES / (SPRITE_RES - PAD * 2);
+
     interface Petal {
       kind: Kind;
       x: number;
@@ -67,14 +187,14 @@ function PartyPopperConfetti({ active }: { active: boolean }) {
       vx: number;
       vy: number;
       size: number;
-      spin: number; // in-plane rotation
+      spin: number;
       spinV: number;
-      flip: number; // 3D tumble phase
+      flip: number;
       flipV: number;
       swayPhase: number;
       swayFreq: number;
       swayAmp: number;
-      fall: number; // terminal fall speed px/s
+      fall: number;
       drag: number;
       age: number;
       life: number;
@@ -111,7 +231,7 @@ function PartyPopperConfetti({ active }: { active: boolean }) {
         fall: heavy ? rnd(230, 300) : rnd(125, 210),
         drag: heavy ? rnd(1.6, 2.2) : rnd(2.3, 3.6),
         age: 0,
-        life: rnd(3.4, 5),
+        life: rnd(3.4, 4.8),
       };
     };
 
@@ -125,52 +245,12 @@ function PartyPopperConfetti({ active }: { active: boolean }) {
       }
     };
 
-    burst(width * 0.18, height * 0.74, 1, 42);
-    burst(width * 0.82, height * 0.74, -1, 42);
-    burst(width * 0.5, height * 0.68, 0, 34);
+    burst(width * 0.18, height * 0.74, 1, 30);
+    burst(width * 0.82, height * 0.74, -1, 30);
+    burst(width * 0.5, height * 0.68, 0, 24);
 
-    const SHOWER_MS = 2000;
+    const SHOWER_MS = 1900;
     let showerCarry = 0;
-
-    const drawPetalPath = (L: number, Wd: number, notch: boolean) => {
-      ctx.beginPath();
-      ctx.moveTo(0, -L / 2);
-      if (notch) {
-        ctx.quadraticCurveTo(Wd * 0.18, -L * 0.5 + L * 0.09, Wd * 0.34, -L * 0.46);
-        ctx.bezierCurveTo(Wd * 0.95, -L * 0.3, Wd * 0.8, L * 0.3, 0, L / 2);
-        ctx.bezierCurveTo(-Wd * 0.8, L * 0.3, -Wd * 0.95, -L * 0.3, -Wd * 0.34, -L * 0.46);
-        ctx.quadraticCurveTo(-Wd * 0.18, -L * 0.5 + L * 0.09, 0, -L / 2);
-      } else {
-        ctx.bezierCurveTo(Wd * 0.95, -L * 0.28, Wd * 0.7, L * 0.34, 0, L / 2);
-        ctx.bezierCurveTo(-Wd * 0.7, L * 0.34, -Wd * 0.95, -L * 0.28, 0, -L / 2);
-      }
-      ctx.closePath();
-    };
-
-    const drawPetal = (c1: string, c2: string, L: number, Wd: number, notch: boolean, shade: number) => {
-      const g = ctx.createLinearGradient(0, -L / 2, 0, L / 2);
-      g.addColorStop(0, c1);
-      g.addColorStop(1, c2);
-      drawPetalPath(L, Wd, notch);
-      ctx.fillStyle = g;
-      ctx.fill();
-      // vein + soft edge so it reads as a real petal rather than a flat shape
-      ctx.strokeStyle = 'rgba(90,20,40,0.16)';
-      ctx.lineWidth = 0.7;
-      ctx.beginPath();
-      ctx.moveTo(0, -L * 0.34);
-      ctx.lineTo(0, L * 0.4);
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(120,40,60,0.12)';
-      ctx.lineWidth = 0.6;
-      drawPetalPath(L, Wd, notch);
-      ctx.stroke();
-      if (shade > 0) {
-        ctx.fillStyle = `rgba(60,10,25,${shade})`;
-        drawPetalPath(L, Wd, notch);
-        ctx.fill();
-      }
-    };
 
     let rafId = 0;
     let last = performance.now();
@@ -181,9 +261,8 @@ function PartyPopperConfetti({ active }: { active: boolean }) {
       last = now;
       ctx.clearRect(0, 0, width, height);
 
-      // keep a gentle rain of petals falling from the top for a few seconds
       if (now - start < SHOWER_MS) {
-        showerCarry += dt * 18;
+        showerCarry += dt * 14;
         while (showerCarry >= 1) {
           showerCarry -= 1;
           petals.push(makePetal(rnd(0, width), -20, rnd(-40, 40), rnd(120, 220)));
@@ -196,9 +275,8 @@ function PartyPopperConfetti({ active }: { active: boolean }) {
         alive = true;
         p.age += dt;
 
-        // velocity eases toward the "drifting on air" velocity: a slow fall plus a side-to-side sway
         const targetVx = Math.sin(p.age * p.swayFreq + p.swayPhase) * p.swayAmp;
-        const targetVy = p.fall * (0.75 + 0.35 * Math.abs(Math.cos(p.flip))); // falls faster edge-on
+        const targetVy = p.fall * (0.75 + 0.35 * Math.abs(Math.cos(p.flip)));
         const k = 1 - Math.exp(-p.drag * dt);
         p.vx += (targetVx - p.vx) * k;
         p.vy += (targetVy - p.vy) * k;
@@ -207,52 +285,20 @@ function PartyPopperConfetti({ active }: { active: boolean }) {
         p.spin += (p.spinV + p.vx * 0.004) * dt;
         p.flip += p.flipV * dt;
 
-        const face = Math.cos(p.flip); // 1 = facing us, 0 = edge-on, -1 = showing its back
+        const face = Math.cos(p.flip);
         const squash = Math.max(0.12, Math.abs(face));
         const fadeOut = Math.min(1, (p.life - p.age) / 1.1);
         const fadeIn = Math.min(1, p.age / 0.12);
-        const shade = face < 0 ? 0.2 : 0;
+        const drawSize = p.size * SPRITE_SCALE;
+        const half = drawSize * 0.5;
+        const sprite = face < 0 ? sprites[p.kind].back : sprites[p.kind].front;
 
         ctx.save();
         ctx.globalAlpha = Math.max(0, fadeOut) * fadeIn;
         ctx.translate(p.x, p.y);
         ctx.rotate(p.spin);
         ctx.scale(1, squash);
-
-        // soft contact shadow so the petal sits in the scene
-        ctx.shadowColor = 'rgba(60,20,20,0.22)';
-        ctx.shadowBlur = 4;
-        ctx.shadowOffsetY = 2;
-
-        if (p.kind === 'head') {
-          // whole marigold flower head: rings of petals around a darker eye
-          for (let ring = 0; ring < 2; ring++) {
-            const n = ring === 0 ? 13 : 9;
-            for (let i = 0; i < n; i++) {
-              ctx.save();
-              ctx.rotate((i / n) * Math.PI * 2 + ring * 0.25);
-              ctx.translate(0, -p.size * (ring === 0 ? 0.28 : 0.17));
-              drawPetal(
-                ring === 0 ? '#FFC24A' : '#FFD369',
-                ring === 0 ? '#E8760A' : '#F09A1C',
-                p.size * (ring === 0 ? 0.62 : 0.46),
-                p.size * 0.2,
-                false,
-                shade,
-              );
-              ctx.restore();
-            }
-          }
-          ctx.shadowColor = 'transparent';
-          ctx.fillStyle = '#B85A06';
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size * 0.1, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          const [c1, c2] = PALETTE[p.kind];
-          const rosey = p.kind === 'rose' || p.kind === 'deepRose';
-          drawPetal(c1, c2, p.size, p.size * (rosey ? 0.78 : p.kind === 'jasmine' ? 0.5 : 0.46), rosey, shade);
-        }
+        ctx.drawImage(sprite, -half, -half, drawSize, drawSize);
         ctx.restore();
       }
 
@@ -273,7 +319,7 @@ function PartyPopperConfetti({ active }: { active: boolean }) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 w-full h-full z-30"
+      className="pointer-events-none absolute inset-0 w-full h-full z-30 will-change-transform"
     />
   );
 }
@@ -326,10 +372,10 @@ function ScallopedPlaque({ items, spinning, revealed, duration, label }: SlotRee
       </div>
 
       {/* Mughal Scalloped Maroon Cartouche */}
-      <div className="relative w-[156px] h-[112px] sm:w-[200px] sm:h-[138px] flex items-center justify-center">
+      <div className="relative w-[156px] h-[112px] sm:w-[200px] sm:h-[138px] flex items-center justify-center transform-gpu">
         <svg
           viewBox="0 0 210 144"
-          className="absolute inset-0 w-full h-full drop-shadow-[0_12px_24px_rgba(77,8,33,0.28)]"
+          className="absolute inset-0 w-full h-full drop-shadow-[0_12px_24px_rgba(77,8,33,0.28)] transform-gpu"
           aria-hidden="true"
         >
           {/* Outer Scalloped Maroon Body */}
@@ -374,6 +420,7 @@ function ScallopedPlaque({ items, spinning, revealed, duration, label }: SlotRee
                 duration,
                 ease: [0.18, 0.88, 0.24, 1.04],
               }}
+              style={{ willChange: 'transform' }}
               className="flex flex-col items-center w-full"
             >
               {items.map((val, idx) => (
@@ -502,11 +549,11 @@ export function SaveTheDateReveal() {
               {!reducedMotion && (
                 <motion.span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-x-5 -inset-y-4 rounded-full"
+                  className="pointer-events-none absolute -inset-x-6 -inset-y-5 rounded-full"
                   style={{
                     background:
-                      'radial-gradient(ellipse at center, rgba(240,190,90,0.55) 0%, rgba(214,163,71,0.22) 45%, transparent 72%)',
-                    filter: 'blur(6px)',
+                      'radial-gradient(ellipse at center, rgba(240,190,90,0.48) 0%, rgba(214,163,71,0.18) 45%, transparent 72%)',
+                    willChange: 'transform, opacity',
                   }}
                   animate={{ opacity: [0.35, 0.95, 0.35], scale: [0.94, 1.08, 0.94] }}
                   transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
