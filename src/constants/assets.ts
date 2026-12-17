@@ -129,10 +129,11 @@ export const STORY_FRAMES: StoryFrameItem[] = [
   },
   {
     id: 'frame-3',
-    type: 'quote',
+    type: 'photo',
     orientation: 'portrait',
     tiltDeg: -2.2,
-    quote: 'Some stories begin with grand gestures. Ours started with a simple conversation.',
+    image: '/assets/aistudio/IMG_8995_9756b9b2.JPEG',
+    imagePosition: '50% 65%',
     swayDelay: 1.4,
   },
   {
@@ -152,14 +153,6 @@ export const STORY_FRAMES: StoryFrameItem[] = [
     image: '/assets/aistudio/IMG_9883_78e8ab13.JPEG',
     imagePosition: '50% 65%',
     swayDelay: 1.1,
-  },
-  {
-    id: 'frame-6',
-    type: 'quote',
-    orientation: 'portrait',
-    tiltDeg: 2.3,
-    quote: "Friendship grew into something more, and we realized life's best moments were the ones we shared together.",
-    swayDelay: 1.8,
   },
   {
     id: 'frame-7',

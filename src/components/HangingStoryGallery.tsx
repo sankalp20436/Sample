@@ -45,8 +45,7 @@ function HangingFrameCard({
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const { t } = useLang();
-  // the two quote frames carry translated text
-  const quote = item.id === 'frame-3' ? t('quote1') : item.id === 'frame-6' ? t('quote2') : item.quote;
+  const quote = item.quote;
   const isLandscape = item.orientation === 'landscape';
   const cardRef = useRef<HTMLDivElement>(null);
   const inView = useInView(cardRef, { once: true, margin: '0px 0px -10% 0px' });
