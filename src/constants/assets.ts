@@ -59,7 +59,7 @@ export const CEREMONIES: CeremonyItem[] = [
     date: 'Tue, 26 Jan 2027',
     time: '11:00 AM',
     image: ASSETS.ceremonyHaldi,
-    coordinates: { lat: 25.260415, lng: 82.956115 },
+    coordinates: { lat: 25.2604167, lng: 82.9561111 },
     addressNote: 'Surabhi Nagar Colony, Awaleshpur, Kandwa, Varanasi, Uttar Pradesh 221106',
   },
   {
@@ -70,7 +70,7 @@ export const CEREMONIES: CeremonyItem[] = [
     date: 'Tue, 26 Jan 2027',
     time: '7:00 PM',
     image: ASSETS.ceremonyMehendi,
-    coordinates: { lat: 25.260415, lng: 82.956115 },
+    coordinates: { lat: 25.2604167, lng: 82.9561111 },
     addressNote: 'Surabhi Nagar Colony, Awaleshpur, Kandwa, Varanasi, Uttar Pradesh 221106',
   },
   {
@@ -92,7 +92,7 @@ export const CEREMONIES: CeremonyItem[] = [
     date: 'Fri, 29 Jan 2027',
     time: '9:00 AM',
     image: ASSETS.ceremonySangeet, // placeholder until a Vidaai picture is ready
-    coordinates: { lat: 25.260415, lng: 82.956115 },
+    coordinates: { lat: 25.2604167, lng: 82.9561111 },
     addressNote: 'Surabhi Nagar Colony, Awaleshpur, Kandwa, Varanasi, Uttar Pradesh 221106',
   },
 ];
